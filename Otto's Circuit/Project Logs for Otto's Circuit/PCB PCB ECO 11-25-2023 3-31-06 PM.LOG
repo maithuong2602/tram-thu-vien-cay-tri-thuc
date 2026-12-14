@@ -1,0 +1,198 @@
+Added Component: Designator=C1(TU 2200uF)
+Added Component: Designator=Du(HDR/Header/7)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=FR307(DO-201AD)
+Add component (AddParameter): Name = "Code_JEDEC"; Value = "DO-204-AH"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink1Description"; Value = "Digikey Part Link"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink1URL"; Value = "http://www.fairchildsemi.com/"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink2Description"; Value = "Open Datasheet"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "ComponentLink2URL"; Value = "H:\LIBRARY\LIBRARY.Datasheet\ds26003.pdf"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Current"; Value = "3Amp"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "DatasheetDocument"; Value = "1997"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionDate"; Value = "17-Jul-2002"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "LatestRevisionNote"; Value = "Re-released for DXP Platform."; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer P/N"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PackageReference"; Value = "DO-35"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "8-Jun-2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Limited"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "FR307"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Vendor"; Value = "Digikey"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Vendor P/N"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=HC-?(HC-05)
+Added Component: Designator=L298n mini(l298n mini)
+Added Component: Designator=Leds(HDR/Header/2/BOX)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=Light sensor(HDR/Header/4/BOX/WHITE)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=Line(HDR/Header/5/BOX)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=Lm2596(Lm2596)
+Added Component: Designator=Nano(Arduino Nano)
+Add component (AddParameter): Name = "Value"; Value = "Cau 1A"; VariantName = "[No Variations]"
+Added Component: Designator=Power(HDR/Header/2/BOX)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=R(R1/4W)
+Add component (AddParameter): Name = "Class"; Value = "Passive"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "08/06/2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Hobart Technology Centre"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SubClass"; Value = "Resistor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "330"; VariantName = "[No Variations]"
+Added Component: Designator=Servo 1(JP3)
+Add component (AddParameter): Name = "Value"; Value = "J3"; VariantName = "[No Variations]"
+Added Component: Designator=Servo 2(JP3)
+Add component (AddParameter): Name = "Value"; Value = "J3"; VariantName = "[No Variations]"
+Added Component: Designator=Sw_motor(SW/3/SPDT/POWER)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=Switch(SW/5/SPDT/MEDIUM)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=Ultrasonic(HDR/Header/5/BOX)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetC1_1 Pin=C1-1
+Added Pin To Net: NetName=NetC1_1 Pin=Lm2596-4
+Added Pin To Net: NetName=NetC1_1 Pin=Nano-VIN
+Added Net: Name=NetC1_1
+Added Pin To Net: NetName=NetC1_2 Pin=C1-2
+Added Pin To Net: NetName=NetC1_2 Pin=Du-2
+Added Pin To Net: NetName=NetC1_2 Pin=HC-?-4
+Added Pin To Net: NetName=NetC1_2 Pin=L298n mini-5
+Added Pin To Net: NetName=NetC1_2 Pin=L298n mini-6
+Added Pin To Net: NetName=NetC1_2 Pin=Leds-2
+Added Pin To Net: NetName=NetC1_2 Pin=Light sensor-2
+Added Pin To Net: NetName=NetC1_2 Pin=Line-2
+Added Pin To Net: NetName=NetC1_2 Pin=Lm2596-2
+Added Pin To Net: NetName=NetC1_2 Pin=Lm2596-3
+Added Pin To Net: NetName=NetC1_2 Pin=Nano-GND
+Added Pin To Net: NetName=NetC1_2 Pin=Nano-GND
+Added Pin To Net: NetName=NetC1_2 Pin=Power-2
+Added Pin To Net: NetName=NetC1_2 Pin=Servo 1-1
+Added Pin To Net: NetName=NetC1_2 Pin=Servo 2-1
+Added Pin To Net: NetName=NetC1_2 Pin=Ultrasonic-5
+Added Net: Name=NetC1_2
+Added Pin To Net: NetName=NetDu_1 Pin=Du-1
+Added Pin To Net: NetName=NetDu_1 Pin=HC-?-5
+Added Pin To Net: NetName=NetDu_1 Pin=Light sensor-1
+Added Pin To Net: NetName=NetDu_1 Pin=Line-1
+Added Pin To Net: NetName=NetDu_1 Pin=Nano-5V
+Added Pin To Net: NetName=NetDu_1 Pin=Servo 1-2
+Added Pin To Net: NetName=NetDu_1 Pin=Servo 2-2
+Added Pin To Net: NetName=NetDu_1 Pin=Ultrasonic-1
+Added Net: Name=NetDu_1
+Added Pin To Net: NetName=NetDu_3 Pin=Du-3
+Added Pin To Net: NetName=NetDu_3 Pin=Nano-A3
+Added Net: Name=NetDu_3
+Added Pin To Net: NetName=NetDu_4 Pin=Du-4
+Added Pin To Net: NetName=NetDu_4 Pin=Nano-A4
+Added Net: Name=NetDu_4
+Added Pin To Net: NetName=NetDu_5 Pin=Du-5
+Added Pin To Net: NetName=NetDu_5 Pin=Nano-A5
+Added Net: Name=NetDu_5
+Added Pin To Net: NetName=NetDu_6 Pin=Du-6
+Added Pin To Net: NetName=NetDu_6 Pin=Nano-A6
+Added Net: Name=NetDu_6
+Added Pin To Net: NetName=NetDu_7 Pin=Du-7
+Added Pin To Net: NetName=NetDu_7 Pin=Nano-A7
+Added Net: Name=NetDu_7
+Added Pin To Net: NetName=NetFR307_1 Pin=FR307-1
+Added Pin To Net: NetName=NetFR307_1 Pin=Sw_motor-2
+Added Pin To Net: NetName=NetFR307_1 Pin=Switch-1
+Added Net: Name=NetFR307_1
+Added Pin To Net: NetName=NetFR307_2 Pin=FR307-2
+Added Pin To Net: NetName=NetFR307_2 Pin=Lm2596-1
+Added Net: Name=NetFR307_2
+Added Pin To Net: NetName=NetHC-?_2 Pin=HC-?-2
+Added Pin To Net: NetName=NetHC-?_2 Pin=Nano-D12
+Added Net: Name=NetHC-?_2
+Added Pin To Net: NetName=NetHC-?_3 Pin=HC-?-3
+Added Pin To Net: NetName=NetHC-?_3 Pin=Nano-D11
+Added Net: Name=NetHC-?_3
+Added Pin To Net: NetName=NetL298n mini_1 Pin=L298n mini-1
+Added Pin To Net: NetName=NetL298n mini_1 Pin=Nano-D3
+Added Net: Name=NetL298n mini_1
+Added Pin To Net: NetName=NetL298n mini_2 Pin=L298n mini-2
+Added Pin To Net: NetName=NetL298n mini_2 Pin=Nano-D7
+Added Net: Name=NetL298n mini_2
+Added Pin To Net: NetName=NetL298n mini_3 Pin=L298n mini-3
+Added Pin To Net: NetName=NetL298n mini_3 Pin=Nano-D2
+Added Net: Name=NetL298n mini_3
+Added Pin To Net: NetName=NetL298n mini_4 Pin=L298n mini-4
+Added Pin To Net: NetName=NetL298n mini_4 Pin=Nano-D4
+Added Net: Name=NetL298n mini_4
+Added Pin To Net: NetName=NetL298n mini_7 Pin=L298n mini-7
+Added Pin To Net: NetName=NetL298n mini_7 Pin=Sw_motor-1
+Added Net: Name=NetL298n mini_7
+Added Pin To Net: NetName=NetLeds_1 Pin=Leds-1
+Added Pin To Net: NetName=NetLeds_1 Pin=R-1
+Added Net: Name=NetLeds_1
+Added Pin To Net: NetName=NetLight sensor_4 Pin=Light sensor-4
+Added Pin To Net: NetName=NetLight sensor_4 Pin=Nano-A0
+Added Net: Name=NetLight sensor_4
+Added Pin To Net: NetName=NetLine_3 Pin=Line-3
+Added Pin To Net: NetName=NetLine_3 Pin=Nano-D5
+Added Net: Name=NetLine_3
+Added Pin To Net: NetName=NetLine_4 Pin=Line-4
+Added Pin To Net: NetName=NetLine_4 Pin=Nano-D6
+Added Net: Name=NetLine_4
+Added Pin To Net: NetName=NetLine_5 Pin=Line-5
+Added Pin To Net: NetName=NetLine_5 Pin=Nano-D10
+Added Net: Name=NetLine_5
+Added Pin To Net: NetName=NetNano_A1 Pin=Nano-A1
+Added Pin To Net: NetName=NetNano_A1 Pin=Servo 1-3
+Added Net: Name=NetNano_A1
+Added Pin To Net: NetName=NetNano_A2 Pin=Nano-A2
+Added Pin To Net: NetName=NetNano_A2 Pin=Servo 2-3
+Added Net: Name=NetNano_A2
+Added Pin To Net: NetName=NetNano_D8 Pin=Nano-D8
+Added Pin To Net: NetName=NetNano_D8 Pin=Ultrasonic-2
+Added Net: Name=NetNano_D8
+Added Pin To Net: NetName=NetNano_D9 Pin=Nano-D9
+Added Pin To Net: NetName=NetNano_D9 Pin=Ultrasonic-3
+Added Net: Name=NetNano_D9
+Added Pin To Net: NetName=NetNano_D13 Pin=Nano-D13
+Added Pin To Net: NetName=NetNano_D13 Pin=R-2
+Added Net: Name=NetNano_D13
+Added Pin To Net: NetName=NetPower_1 Pin=Power-1
+Added Pin To Net: NetName=NetPower_1 Pin=Switch-2
+Added Net: Name=NetPower_1
+Added Class: Name=Schematic

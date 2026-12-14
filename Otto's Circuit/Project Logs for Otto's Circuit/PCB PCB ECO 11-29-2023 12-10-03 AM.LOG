@@ -1,0 +1,72 @@
+Removed Pin From Net: NetName=NetDu_1 Pin=Du-1
+Removed Pin From Net: NetName=NetC1_2 Pin=Du-2
+Removed Pin From Net: NetName=NetDu_1 Pin=Light sensor-1
+Removed Pin From Net: NetName=NetC1_2 Pin=Light sensor-2
+Removed Pin From Net: NetName=NetLeds_1 Pin=R-1
+Removed Pin From Net: NetName=NetDu_1 Pin=Servo 1-2
+Removed Pin From Net: NetName=NetDu_1 Pin=Servo 2-2
+Removed Member From Class: ClassName=Schematic Member=Du
+Removed Member From Class: ClassName=Schematic Member=Light sensor
+Removed Member From Class: ClassName=Schematic Member=R
+Change Component Designator: OldDesignator=HC-? NewDesignator=HC_05
+Change Component Designator: OldDesignator=L298n mini NewDesignator=L298n
+Change Component Designator: OldDesignator=Led NewDesignator=Leds
+Added Component: Designator=MT2_Pin(HDR/Header/4/BOX)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=MT2_PW(HDR/Header/2/BOX)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=Servo_ST(HDR/Header/6/BOX)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetC1_2 Pin=MT2_PW-1
+Added Pin To Net: NetName=NetLeds_1 Pin=Nano-D13
+Added Pin To Net: NetName=NetC1_1 Pin=Servo 1-2
+Added Pin To Net: NetName=NetC1_1 Pin=Servo 2-2
+Added Pin To Net: NetName=NetC1_2 Pin=Servo_ST-1
+Added Pin To Net: NetName=NetDu_1 Pin=Servo_ST-5
+Change Net Name : Old Net Name=NetDu_1 New Net Name=NetHC_05_5
+Change Net Name : Old Net Name=NetHC-?_2 New Net Name=NetHC_05_2
+Change Net Name : Old Net Name=NetHC-?_3 New Net Name=NetHC_05_3
+Change Net Name : Old Net Name=NetL298n mini_1 New Net Name=NetL298n_1
+Change Net Name : Old Net Name=NetL298n mini_2 New Net Name=NetL298n_2
+Change Net Name : Old Net Name=NetL298n mini_3 New Net Name=NetL298n_3
+Change Net Name : Old Net Name=NetL298n mini_4 New Net Name=NetL298n_4
+Added Pin To Net: NetName=NetL298n_7 Pin=L298n-7
+Added Pin To Net: NetName=NetL298n_7 Pin=MT2_PW-2
+Added Pin To Net: NetName=NetL298n_7 Pin=Sw_motor-1
+Added Net: Name=NetL298n_7
+Added Pin To Net: NetName=NetMT2_Pin_1 Pin=MT2_Pin-1
+Added Pin To Net: NetName=NetMT2_Pin_1 Pin=Nano-A0
+Added Net: Name=NetMT2_Pin_1
+Added Pin To Net: NetName=NetMT2_Pin_2 Pin=MT2_Pin-2
+Added Pin To Net: NetName=NetMT2_Pin_2 Pin=Nano-A3
+Added Net: Name=NetMT2_Pin_2
+Added Pin To Net: NetName=NetMT2_Pin_3 Pin=MT2_Pin-3
+Added Pin To Net: NetName=NetMT2_Pin_3 Pin=Nano-A6
+Added Net: Name=NetMT2_Pin_3
+Added Pin To Net: NetName=NetMT2_Pin_4 Pin=MT2_Pin-4
+Added Pin To Net: NetName=NetMT2_Pin_4 Pin=Nano-A7
+Added Net: Name=NetMT2_Pin_4
+Added Pin To Net: NetName=NetNano_A4 Pin=Nano-A4
+Added Pin To Net: NetName=NetNano_A4 Pin=Servo_ST-4
+Added Net: Name=NetNano_A4
+Added Pin To Net: NetName=NetNano_A5 Pin=Nano-A5
+Added Pin To Net: NetName=NetNano_A5 Pin=Servo_ST-3
+Added Net: Name=NetNano_A5
+Added Member To Class: ClassName=Schematic Member=Component MT2_Pin Header 4
+Added Member To Class: ClassName=Schematic Member=Component MT2_PW Header 2
+Added Member To Class: ClassName=Schematic Member=Component Servo_ST Header 6

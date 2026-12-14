@@ -1,0 +1,10 @@
+Added Component: Designator=HC-?(HC-05)
+Added Pin To Net: NetName=NetC1_2 Pin=HC-?-4
+Added Pin To Net: NetName=NetDu_1 Pin=HC-?-5
+Added Pin To Net: NetName=NetHC-?_2 Pin=HC-?-2
+Added Pin To Net: NetName=NetHC-?_2 Pin=Nano-D12
+Added Net: Name=NetHC-?_2
+Added Pin To Net: NetName=NetHC-?_3 Pin=HC-?-3
+Added Pin To Net: NetName=NetHC-?_3 Pin=Nano-D11
+Added Net: Name=NetHC-?_3
+Added Member To Class: ClassName=Schematic Member=Component HC-? HC-05

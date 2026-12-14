@@ -1,0 +1,66 @@
+Removed Pin From Net: NetName=NetC1_1 Pin=C1-1
+Removed Pin From Net: NetName=NetC1_2 Pin=Leds-4
+Removed Pin From Net: NetName=NetLeds_1 Pin=Nano-A3
+Removed Pin From Net: NetName=NetLine_3 Pin=Nano-D2
+Removed Pin From Net: NetName=NetLine_4 Pin=Nano-D3
+Removed Pin From Net: NetName=NetLine_5 Pin=Nano-D4
+Removed Pin From Net: NetName=NetL298n mini_1 Pin=Nano-D5
+Removed Pin From Net: NetName=NetL298n mini_2 Pin=Nano-D6
+Removed Pin From Net: NetName=NetL298n mini_3 Pin=Nano-D10
+Removed Pin From Net: NetName=NetL298n mini_4 Pin=Nano-D11
+Removed Pin From Net: NetName=NetHC-05_3 Pin=Nano-D13
+Change Component Footprint: Designator=Leds Old Footprint=HDR/Header/4/BOX/WHITE New Footprint=HDR/Header/2/BOX
+Change Component Comment : Designator=Leds Old Comment=Header 4 New Comment=Header 2
+Added Component: Designator=Du(HDR/Header/7)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=R(R1/4W)
+Add component (AddParameter): Name = "Class"; Value = "Passive"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Manufacturer"; Value = "Generic Components"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Published"; Value = "08/06/2000"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Publisher"; Value = "Altium Hobart Technology Centre"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SubClass"; Value = "Resistor"; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "Value"; Value = "330"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetC1_1 Pin=Du-1
+Added Pin To Net: NetName=NetC1_2 Pin=Du-2
+Added Pin To Net: NetName=NetC1_2 Pin=Leds-2
+Added Pin To Net: NetName=NetL298n mini_3 Pin=Nano-D2
+Added Pin To Net: NetName=NetL298n mini_1 Pin=Nano-D3
+Added Pin To Net: NetName=NetL298n mini_4 Pin=Nano-D4
+Added Pin To Net: NetName=NetLine_3 Pin=Nano-D5
+Added Pin To Net: NetName=NetLine_4 Pin=Nano-D6
+Added Pin To Net: NetName=NetL298n mini_2 Pin=Nano-D7
+Added Pin To Net: NetName=NetLine_5 Pin=Nano-D10
+Added Pin To Net: NetName=NetHC-05_3 Pin=Nano-D11
+Added Pin To Net: NetName=NetLeds_1 Pin=R-1
+Change Net Name : Old Net Name=NetC1_1 New Net Name=NetDu_1
+Change Net Name : Old Net Name=NetP?_1 New Net Name=NetPower_1
+Added Pin To Net: NetName=NetC1_1 Pin=C1-1
+Added Pin To Net: NetName=NetC1_1 Pin=Lm2596-4
+Added Pin To Net: NetName=NetC1_1 Pin=Nano-VIN
+Added Net: Name=NetC1_1
+Added Pin To Net: NetName=NetDu_3 Pin=Du-3
+Added Pin To Net: NetName=NetDu_3 Pin=Nano-A3
+Added Net: Name=NetDu_3
+Added Pin To Net: NetName=NetDu_4 Pin=Du-4
+Added Pin To Net: NetName=NetDu_4 Pin=Nano-A4
+Added Net: Name=NetDu_4
+Added Pin To Net: NetName=NetDu_5 Pin=Du-5
+Added Pin To Net: NetName=NetDu_5 Pin=Nano-A5
+Added Net: Name=NetDu_5
+Added Pin To Net: NetName=NetDu_6 Pin=Du-6
+Added Pin To Net: NetName=NetDu_6 Pin=Nano-A6
+Added Net: Name=NetDu_6
+Added Pin To Net: NetName=NetDu_7 Pin=Du-7
+Added Pin To Net: NetName=NetDu_7 Pin=Nano-A7
+Added Net: Name=NetDu_7
+Added Pin To Net: NetName=NetNano_D13 Pin=Nano-D13
+Added Pin To Net: NetName=NetNano_D13 Pin=R-2
+Added Net: Name=NetNano_D13
+Added Member To Class: ClassName=Schematic Member=Component Du Header 7
+Added Member To Class: ClassName=Schematic Member=Component R Res1
+Added Room: Name=Schematic

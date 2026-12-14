@@ -1,0 +1,14 @@
+# Bỏ qua thư mục sao lưu nặng 600MB của Altium & file nén/bí mật
+Otto's Circuit/History/
+*.Zip
+*.zip
+*.rar
+*.7z
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db

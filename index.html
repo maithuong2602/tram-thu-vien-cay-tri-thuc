@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kế hoạch Dự án STEM THCS — Trạm Thư viện Thông minh "Cây Tri Thức"</title>
+  <style>
+    :root {
+      --bg: #f4f8f7;
+      --surface: #ffffff;
+      --surface-soft: #eef6f3;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #d8e5e0;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --warm: #d97706;
+      --warm-light: #fef3c7;
+      --ok: #15803d;
+      --ok-light: #dcfce7;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+      --radius: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-soft: #16233a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #24344f;
+      --primary: #2dd4bf;
+      --primary-light: rgba(45, 212, 191, 0.14);
+      --accent: #38bdf8;
+      --accent-light: rgba(56, 189, 248, 0.14);
+      --warm: #fbbf24;
+      --warm-light: rgba(251, 191, 36, 0.14);
+      --ok: #4ade80;
+      --ok-light: rgba(74, 222, 128, 0.14);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 18px 60px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    [data-theme="dark"] .btn-primary { color: #052e2b; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 3vw, 32px);
+      line-height: 1.25;
+    }
+    .hero p {
+      margin: 0;
+      max-width: 820px;
+      opacity: 0.94;
+      font-size: 15.5px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .kpi {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 14px;
+      padding: 14px 16px;
+      backdrop-filter: blur(4px);
+    }
+    .kpi-val { font-size: 20px; font-weight: 800; }
+    .kpi-lbl { font-size: 12.5px; opacity: 0.9; margin-top: 2px; }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 16px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .section-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Architecture diagram */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 0.9fr auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .arch-box {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .arch-box h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--accent);
+    }
+    .arch-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .arch-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 12px;
+      text-align: center;
+      padding: 4px;
+    }
+    .arch-arrow span { font-size: 22px; line-height: 1; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14.5px;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-soft);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    tr.total-row td {
+      font-weight: 800;
+      background: var(--ok-light);
+      color: var(--ok);
+      border-bottom: none;
+    }
+
+    /* 2-col grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .mini-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .mini-box h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--primary);
+    }
+    .mini-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+    .mini-box li { margin-bottom: 5px; }
+
+    /* Progress bar + Stage filter */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0f766e, #0284c7);
+      transition: width 0.25s ease;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .chip {
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    [data-theme="dark"] .chip.active { color: #052e2b; }
+
+    /* Stage cards */
+    .stage {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      background: var(--surface);
+    }
+    .stage-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .stage-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin: 0;
+    }
+    .stage-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent);
+    }
+    .task-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 12px;
+    }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+    .task-item:hover { background: var(--surface-soft); }
+    .task-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-item label {
+      cursor: pointer;
+      font-size: 14.5px;
+      flex: 1;
+    }
+    .task-item.done label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .outcome-box {
+      background: var(--ok-light);
+      color: var(--ok);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    /* Tree levels */
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .lvl {
+      text-align: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 8px;
+      font-size: 13px;
+    }
+    .lvl-icon { font-size: 24px; display: block; margin-bottom: 4px; }
+    .lvl strong { display: block; color: var(--primary); }
+
+    /* Role cards */
+    .roles {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .role-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .role-card h4 { margin: 0 0 8px; color: var(--accent); font-size: 15px; }
+    .role-card p { margin: 0; font-size: 14px; color: var(--text); }
+
+    .note-box {
+      background: var(--warm-light);
+      color: var(--warm);
+      border-left: 4px solid var(--warm);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      margin-top: 14px;
+    }
+
+    code {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arch-flow { grid-template-columns: 1fr; }
+      .arch-arrow span { transform: rotate(90deg); display: inline-block; }
+      .grid-2, .roles { grid-template-columns: 1fr; }
+      .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media print {
+      body { background: #ffffff; color: #000000; }
+      .topbar, .filter-bar, .no-print { display: none !important; }
+      .card, .stage { box-shadow: none; break-inside: avoid; border-color: #cbd5e1; }
+      .hero { background: #0f766e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top bar -->
+    <div class="topbar no-print">
+      <div class="badge-pill">🌱 DỰ ÁN STEM / TIN HỌC TRẺ THCS (KHỐI 6–9)</div>
+      <div class="actions">
+        <button class="btn" id="themeBtn" type="button">🌓 Đổi Sáng / Tối</button>
+        <button class="btn" id="resetBtn" type="button">↺ Xóa tick tiến độ</button>
+        <button class="btn btn-primary" type="button" onclick="window.print()">🖨️ In / Xuất PDF</button>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <header class="hero">
+      <h1>TRẠM THƯ VIỆN THÔNG MINH "CÂY TRI THỨC"</h1>
+      <p>
+        Sản phẩm do học sinh THCS tự nghĩ và tự xây dựng nhằm khuyến khích văn hóa đọc tại thư viện trường công lập:
+        <strong>Không cần điện thoại học sinh · Không cần in thẻ cá nhân · Chống mượn ảo · Có Web cho Cô Thủ thư chỉnh sửa.</strong>
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-val">~115.000đ</div>
+          <div class="kpi-lbl">Tổng chi phí (hoặc 0đ thuần phần mềm)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">&lt; 200đ / HS</div>
+          <div class="kpi-lbl">Chi phí/năm cho trường 700 học sinh</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">An toàn 5V</div>
+          <div class="kpi-lbl">Nguồn USB 5V, không điện 220V</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">4 Giai đoạn</div>
+          <div class="kpi-lbl">Lộ trình 5 tuần — làm tới đâu chạy tới đó</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. Kiến trúc hệ thống -->
+    <section class="card">
+      <h2 class="section-title"><span class="section-num">1</span> Kiến trúc 2 mảnh ghép (0 đồng Server)</h2>
+      <div class="arch-flow">
+        <div class="arch-box">
+          <h3>🖥️ Trạm Học sinh tại Thư viện</h3>
+          <ul>
+            <li><strong>Scratch 3 / TurboWarp (.sb3)</strong> chạy trên máy tính sẵn có của thư viện.</li>
+            <li><strong>AI Teachable Machine:</strong> Giơ bìa sách trước Webcam tự nhận sách (&gt;85% trong 1,5s).</li>
+            <li>Nhập mã <code>Lớp+STT</code> (VD: <code>7215</code>) &amp; chọn <code>A/B/C/D</code> trên bàn phím sẵn có.</li>
+            <li><strong>Phần cứng 5V:</strong> Arduino Nano + 8 LED WS2812B + Buzzer 5V phát sáng Cây Tri Thức.</li>
+          </ul>
+        </div>
+        <div class="arch-arrow">
+          <span>⇄</span>
+          JSON &lt; 1 KB<br />(có đệm Offline)
+        </div>
+        <div class="arch-box">
+          <h3>📊 Google Sheets (CSDL Chung)</h3>
+          <ul>
+            <li><code>LichSuDoc</code> (lượt đọc &amp; điểm)</li>
+            <li><code>KhoSach_CauHoi</code> (50+ sách hot)</li>
+            <li><code>TheCamNhan</code> (sách ngoài DS)</li>
+            <li><code>BangXepHangLop</code> (tự tính top)</li>
+          </ul>
+        </div>
+        <div class="arch-arrow">
+          <span>⇄</span>
+          Sửa sai &amp;<br />Xuất Excel
+        </div>
+        <div class="arch-box">
+          <h3>👩‍🏫 Web Quản lý cho Cô Thủ thư</h3>
+          <ul>
+            <li>Đăng nhập riêng cho cán bộ thư viện.</li>
+            <li><strong>Sửa/Xóa tức thì</strong> nếu HS bấm nhầm STT hoặc gửi trùng.</li>
+            <li>Thêm sách mới, sửa câu hỏi mà <strong>không cần mở code Scratch</strong>.</li>
+            <li>Duyệt <em>Thẻ Cảm Nhận 30s</em> &amp; xuất bảng đua top lớp ra Excel.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="levels" aria-label="5 cấp độ Cây Tri Thức">
+        <div class="lvl"><span class="lvl-icon">🌰</span><strong>Cấp 1: Hạt mầm</strong>0 – 10 điểm</div>
+        <div class="lvl"><span class="lvl-icon">🌱</span><strong>Cấp 2: Mầm non</strong>11 – 25 điểm</div>
+        <div class="lvl"><span class="lvl-icon">🌿</span><strong>Cấp 3: Xanh lá</strong>26 – 50 điểm</div>
+        <div class="lvl"><span class="lvl-icon">🌸</span><strong>Cấp 4: Nở hoa</strong>51 – 80 điểm</div>
+        <div class="lvl"><span class="lvl-icon">🍎</span><strong>Cấp 5: Kết trái</strong>&gt; 80 điểm</div>
+      </div>
+    </section>
+
+    <!-- 2. Bảng chi phí tối ưu -->
+    <section class="card">
+      <h2 class="section-title"><span class="section-num">2</span> Bảng dự trù chi phí siêu tiết kiệm (Ăn điểm Kinh tế &amp; Nhân rộng)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Hạng mục</th>
+              <th>Giải pháp tối ưu</th>
+              <th>Chi phí ước tính</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Phần mềm, AI, Web &amp; Lưu trữ</strong></td>
+              <td>Scratch 3 / TurboWarp Desktop + Teachable Machine + Google Sheets + Web HTML/JS</td>
+              <td><strong>0đ</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Định danh 700 học sinh</strong></td>
+              <td>Dùng mã <code>Lớp + STT</code> (tiết kiệm ngay &gt; 3.500.000đ tiền in 700 thẻ từ RFID)</td>
+              <td><strong>0đ</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Bàn phím bấm mã &amp; A/B/C/D</strong></td>
+              <td>Tận dụng bàn phím máy tính sẵn có ở thư viện (dán decal màu lên phím A/B/C/D)</td>
+              <td><strong>0đ</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Vi điều khiển 5V</strong></td>
+              <td>Arduino Nano V3 (cắm thẳng cáp USB 5V vào máy tính thư viện)</td>
+              <td>~60.000đ</td>
+            </tr>
+            <tr>
+              <td><strong>Đèn Cây Tri Thức 5V</strong></td>
+              <td>Thanh 8 bóng LED WS2812B <em>(giới hạn độ sáng ≤ 40% để an toàn dòng USB)</em></td>
+              <td>~25.000đ</td>
+            </tr>
+            <tr>
+              <td><strong>Âm thanh &amp; Dây nối</strong></td>
+              <td>Còi Buzzer chủ động 5V + dây cắm testboard</td>
+              <td>~15.000đ</td>
+            </tr>
+            <tr>
+              <td><strong>Mô hình Cây &amp; Giá đỡ sách</strong></td>
+              <td>Bìa carton tái chế / que kem gỗ / giấy màu thủ công <em>(ghi điểm STEM xanh)</em></td>
+              <td>~15.000đ</td>
+            </tr>
+            <tr class="total-row">
+              <td colspan="2">TỔNG CHI PHÍ TRỌN GÓI (Hoặc 0đ nếu chạy thuần Phần mềm + AI + Web)</td>
+              <td>~115.000 VNĐ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. Thiết kế kỹ thuật lõi -->
+    <section class="card">
+      <h2 class="section-title"><span class="section-num">3</span> Thiết kế kỹ thuật lõi (Vừa tầm học sinh THCS làm chủ)</h2>
+      <div class="grid-2">
+        <div class="mini-box">
+          <h4>🧩 Biến &amp; Danh sách trong Scratch (.sb3)</h4>
+          <ul>
+            <li><strong>Biến:</strong> <code>MaHocSinh</code>, <code>TenLop</code>, <code>TenSachDangChon</code>, <code>SoCauDung</code>, <code>TongDiemLop</code>, <code>CapDoCay</code> (1–5), <code>CheDoThuCong</code>.</li>
+            <li><strong>Danh sách:</strong> <code>DS_TenSach</code>, <code>DS_CauHoi</code>, <code>DS_DapAn</code>, <code>DS_HangDoiOffline</code> (lưu đệm khi mất mạng).</li>
+            <li><strong>Chống đọc ảo:</strong> Mỗi sách có 6–9 câu hỏi, rút ngẫu nhiên 3 câu; khóa trùng cùng 1 sách trong <strong>24 giờ</strong>.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>🔌 Sơ đồ nối dây Arduino Nano 5V (35 dòng code)</h4>
+          <ul>
+            <li><strong>Nguồn:</strong> Cấp trực tiếp 5V từ cổng USB máy tính thư viện (cấm tuyệt đối điện 220V).</li>
+            <li><strong>LED WS2812B (8 bóng):</strong> <code>VCC → 5V</code>, <code>GND → GND</code>, <code>DIN → D6</code> (qua điện trở 330Ω).</li>
+            <li><strong>Buzzer 5V:</strong> chân <code>+ → D7</code>, chân <code>- → GND</code>.</li>
+            <li><strong>Giao tiếp:</strong> TurboWarp Web Serial (<code>9600 baud</code>) gửi <code>"1"</code> khi đúng ≥ 2/3 câu → LED sáng tăng tầng + còi reo.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note-box">
+        <strong>🛡️ Dự phòng rủi ro phòng thi:</strong> Luôn gắn sẵn <strong>nút "Chọn sách thủ công"</strong> ngay góc màn hình (chuyển trong 3 giây nếu mất Wi-Fi/chói đèn) + làm <strong>giá đỡ bìa carton chữ L</strong> cố định cách Webcam 20–25cm có mái che chống lóa.
+      </div>
+    </section>
+
+    <!-- 4. Lộ trình 4 giai đoạn có tick tiến độ -->
+    <section class="card">
+      <div class="progress-header">
+        <h2 class="section-title" style="margin:0;"><span class="section-num">4</span> Lộ trình thực hiện 4 Giai đoạn (5 Tuần)</h2>
+        <div id="progressText" style="font-weight:700; color:var(--primary); font-size:14.5px;">Tiến độ: 0% (0/14 đầu việc)</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+      <div class="filter-bar no-print">
+        <button class="chip active" data-filter="all" type="button">Tất cả 4 Giai đoạn</button>
+        <button class="chip" data-filter="1" type="button">Giai đoạn 1 (Tuần 1–2)</button>
+        <button class="chip" data-filter="2" type="button">Giai đoạn 2 (Tuần 3)</button>
+        <button class="chip" data-filter="3" type="button">Giai đoạn 3 (Tuần 4)</button>
+        <button class="chip" data-filter="4" type="button">Giai đoạn 4 (Tuần 5)</button>
+      </div>
+
+      <!-- Giai đoạn 1 -->
+      <article class="stage" data-stage="1">
+        <div class="stage-head">
+          <h3 class="stage-title">Giai đoạn 1 — MVP Scratch thuần (.sb3)</h3>
+          <span class="stage-tag">Tuần 1 – 2 · Chạy ngay không cần mạch</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item"><input type="checkbox" id="t1"><label for="t1">Khảo sát thực trạng tại thư viện trường, chốt <strong>số liệu Trước</strong> (lượt vào thư viện/tuần, tỉ lệ mượn sách).</label></li>
+          <li class="task-item"><input type="checkbox" id="t2"><label for="t2">Phối hợp Cô Thủ thư &amp; CLB Đọc sách chọn <strong>30–50 cuốn sách hot nhất</strong>, soạn 6–9 câu hỏi/cuốn (quy luật 80/20).</label></li>
+          <li class="task-item"><input type="checkbox" id="t3"><label for="t3">Code Scratch/TurboWarp: nhập mã <code>Lớp+STT</code>, chọn sách, rút ngẫu nhiên 3 câu bấm phím <code>A/B/C/D</code>, Cây Tri Thức số 5 cấp độ.</label></li>
+          <li class="task-item"><input type="checkbox" id="t4"><label for="t4">Làm tính năng <strong>"Thẻ Cảm Nhận 30 giây"</strong> cho sách ngoài danh sách (ghi 1 chi tiết ấn tượng + đặt 1 câu đố cho bạn sau).</label></li>
+        </ul>
+        <div class="outcome-box">✅ Nghiệm thu GĐ 1: Chạy mượt trên máy tính thư viện; 1 lượt nhập mã + làm 3 câu hoàn tất dưới 60 giây.</div>
+      </article>
+
+      <!-- Giai đoạn 2 -->
+      <article class="stage" data-stage="2">
+        <div class="stage-head">
+          <h3 class="stage-title">Giai đoạn 2 — Tích hợp AI nhận diện bìa sách + Web Quản lý Thư viện</h3>
+          <span class="stage-tag">Tuần 3 · Chống đọc ảo &amp; Sửa sai tức thì</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item"><input type="checkbox" id="t5"><label for="t5">Huấn luyện <strong>Teachable Machine</strong> nhận diện 10–15 bìa sách ở 3 mức ánh sáng + lớp <code>NenTrong</code>; đặt ngưỡng tin cậy <strong>&gt; 85% liên tục 1,5s</strong>.</label></li>
+          <li class="task-item"><input type="checkbox" id="t6"><label for="t6">Tạo 4 trang tính Google Sheets + Google Apps Script API nhận/trả JSON, gắn khóa chống mượn ảo <strong>24 giờ</strong>.</label></li>
+          <li class="task-item"><input type="checkbox" id="t7"><label for="t7">Xây dựng <strong>Web Quản lý Thư viện</strong> (có mật khẩu cho Cô Thủ thư): Sửa/Xóa nhầm STT, thêm sách/câu hỏi, duyệt Thẻ Cảm Nhận, xuất Excel đua top.</label></li>
+          <li class="task-item"><input type="checkbox" id="t8"><label for="t8">Bổ sung nút dự phòng <strong>"Chọn sách thủ công"</strong> và hàng đợi <code>DS_HangDoiOffline</code> khi mất mạng.</label></li>
+        </ul>
+        <div class="outcome-box">✅ Nghiệm thu GĐ 2: Giơ sách trước Webcam nhận đúng &gt;85%; Cô Thủ thư sửa 1 dòng trên Web là bảng xếp hạng cập nhật ngay.</div>
+      </article>
+
+      <!-- Giai đoạn 3 -->
+      <article class="stage" data-stage="3">
+        <div class="stage-head">
+          <h3 class="stage-title">Giai đoạn 3 — Tích hợp Phần cứng 5V "Cây Tri Thức Phát Sáng"</h3>
+          <span class="stage-tag">Tuần 4 · An toàn 5V USB ~115.000đ</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item"><input type="checkbox" id="t9"><label for="t9">Chế tạo mô hình <strong>Cây Tri Thức</strong> và <strong>giá đỡ đặt sách chữ L</strong> (cách Webcam 20–25cm, có mái che chống lóa) từ bìa carton/que gỗ tái chế.</label></li>
+          <li class="task-item"><input type="checkbox" id="t10"><label for="t10">Lắp mạch Arduino Nano V3 + thanh 8 LED WS2812B (giới hạn sáng ≤ 40%) + Buzzer 5V và nạp ~35 dòng code nhận lệnh Serial.</label></li>
+          <li class="task-item"><input type="checkbox" id="t11"><label for="t11">Nối TurboWarp ↔ Arduino Nano qua cáp USB (Web Serial), chạy kiểm tra ổn định liên tục 60 phút không nóng mạch.</label></li>
+        </ul>
+        <div class="outcome-box">✅ Nghiệm thu GĐ 3: Trả lời đúng ≥ 2/3 câu → Cây Tri Thức vật lý sáng đèn đổi màu + còi chúc mừng ngay lập tức.</div>
+      </article>
+
+      <!-- Giai đoạn 4 -->
+      <article class="stage" data-stage="4">
+        <div class="stage-head">
+          <h3 class="stage-title">Giai đoạn 4 — Chạy thí điểm thực tế, Thu số liệu &amp; Luyện phản biện BGK</h3>
+          <span class="stage-tag">Tuần 5 · Hoàn thiện hồ sơ dự thi</span>
+        </div>
+        <ul class="task-list">
+          <li class="task-item"><input type="checkbox" id="t12"><label for="t12">Chạy thí điểm thật 1–2 tuần tại thư viện trường với 2–4 lớp; đo thời gian check-in (giây), độ chính xác AI trên 50 lần thử.</label></li>
+          <li class="task-item"><input type="checkbox" id="t13"><label for="t13">Chốt bảng <strong>số liệu Trước – Sau</strong> (lượt vào thư viện/tuần, tỉ lệ đúng ≥ 2/3 câu hỏi đọc hiểu, góp ý của Cô Thủ thư).</label></li>
+          <li class="task-item"><input type="checkbox" id="t14"><label for="t14">Hoàn thiện Nhật ký code (minh bạch phần HS tự làm vs thư viện mở) và tập trả lời 3 câu hỏi xoáy của Ban Giám khảo.</label></li>
+        </ul>
+        <div class="outcome-box">✅ Nghiệm thu GĐ 4: Đủ sản phẩm chạy thật + số liệu thực nghiệm + bản thuyết trình tự tin đúng tầm học sinh THCS.</div>
+      </article>
+    </section>
+
+    <!-- 5. Phân công nhóm học sinh -->
+    <section class="card">
+      <h2 class="section-title"><span class="section-num">5</span> Phân công nhóm học sinh thực hiện (2 – 3 em)</h2>
+      <div class="roles">
+        <div class="role-card">
+          <h4>💻 Học sinh 1 — Scratch &amp; AI</h4>
+          <p>Lập trình giao diện <code>.sb3</code>, Cây Tri Thức số, huấn luyện mô hình Teachable Machine 3 mức sáng và nút dự phòng Offline.</p>
+        </div>
+        <div class="role-card">
+          <h4>🔧 Học sinh 2 — Mạch 5V &amp; Web</h4>
+          <p>Lắp Arduino Nano + 8 LED WS2812B + Buzzer, làm mô hình cây tái chế, cấu hình Google Sheets &amp; trang Web Quản lý Thư viện.</p>
+        </div>
+        <div class="role-card">
+          <h4>📚 Học sinh 3 / CLB — Nội dung &amp; Đo đạc</h4>
+          <p>Soạn ngân hàng câu hỏi 30–50 sách hot, hướng dẫn bạn trải nghiệm tại thư viện, ghi số liệu Trước – Sau và trình bày báo cáo.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "cay_tri_thuc_progress_v1";
+      const THEME_KEY = "cay_tri_thuc_theme_v1";
+      const checkboxes = Array.from(document.querySelectorAll('.task-item input[type="checkbox"]'));
+      const progressText = document.getElementById("progressText");
+      const progressFill = document.getElementById("progressFill");
+
+      // Theme
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      if (savedTheme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        if (isDark) {
+          document.documentElement.removeAttribute("data-theme");
+          localStorage.setItem(THEME_KEY, "light");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+          localStorage.setItem(THEME_KEY, "dark");
+        }
+      });
+
+      // Progress state
+      function loadProgress() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+          checkboxes.forEach(cb => {
+            cb.checked = Boolean(saved[cb.id]);
+            cb.closest(".task-item").classList.toggle("done", cb.checked);
+          });
+        } catch (e) {}
+        updateBar();
+      }
+
+      function saveProgress() {
+        const data = {};
+        checkboxes.forEach(cb => { data[cb.id] = cb.checked; });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      }
+
+      function updateBar() {
+        const done = checkboxes.filter(cb => cb.checked).length;
+        const total = checkboxes.length;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        progressText.textContent = `Tiến độ: ${pct}% (${done}/${total} đầu việc)`;
+        progressFill.style.width = pct + "%";
+      }
+
+      checkboxes.forEach(cb => {
+        cb.addEventListener("change", () => {
+          cb.closest(".task-item").classList.toggle("done", cb.checked);
+          saveProgress();
+          updateBar();
+        });
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        checkboxes.forEach(cb => {
+          cb.checked = false;
+          cb.closest(".task-item").classList.remove("done");
+        });
+        saveProgress();
+        updateBar();
+      });
+
+      // Stage filters
+      const chips = Array.from(document.querySelectorAll(".chip"));
+      const stages = Array.from(document.querySelectorAll(".stage"));
+      chips.forEach(chip => {
+        chip.addEventListener("click", () => {
+          chips.forEach(c => c.classList.remove("active"));
+          chip.classList.add("active");
+          const val = chip.getAttribute("data-filter");
+          stages.forEach(st => {
+            st.style.display = (val === "all" || st.getAttribute("data-stage") === val) ? "block" : "none";
+          });
+        });
+      });
+
+      loadProgress();
+    })();
+  </script>
+</body>
+</html>
