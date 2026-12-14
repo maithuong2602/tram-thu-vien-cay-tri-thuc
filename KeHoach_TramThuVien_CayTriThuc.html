@@ -524,6 +524,103 @@
     }
     .qa-item strong { color: var(--primary); }
 
+    /* Stage Operations Grid (GV vs HS, Gặp GV vs Tự luyện, AI Shortcut) */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .ops-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .ops-box h4 {
+      margin: 0 0 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ops-box ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+    .ops-box li { margin-bottom: 5px; }
+    .ops-box.meet { border-left: 4px solid #0284c7; }
+    .ops-box.home { border-left: 4px solid #16a34a; }
+    .ai-shortcut-box {
+      margin-top: 12px;
+      background: rgba(139, 92, 246, 0.08);
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .ai-shortcut-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #7c3aed;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .manual-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(217, 119, 6, 0.14);
+      color: #b45309;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    [data-theme="dark"] .manual-badge { color: #fbbf24; }
+    .ai-prompt-pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 9px;
+      padding: 10px 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      margin: 8px 0 0;
+      border: 1px solid #334155;
+    }
+    .mini-copy-btn {
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-copy-btn:hover { opacity: 0.9; }
+    @media (max-width: 768px) {
+      .ops-grid { grid-template-columns: 1fr; }
+    }
+
     code {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -795,10 +892,63 @@
         </div>
         <ul class="task-list">
           <li class="task-item"><input type="checkbox" id="t1"><label for="t1">Khảo sát thực trạng tại thư viện trường, chốt <strong>số liệu Trước</strong> (lượt vào thư viện/tuần, tỉ lệ mượn sách).</label></li>
-          <li class="task-item"><input type="checkbox" id="t2"><label for="t2">Phối hợp Cô Thủ thư &amp; CLB Đọc sách chọn <strong>30–50 cuốn sách hot nhất</strong>, soạn 6–9 câu hỏi/cuốn (quy luật 80/20).</label></li>
+          <li class="task-item"><input type="checkbox" id="t2"><label for="t2">Phối hợp Cô Thủ thư &amp; CLB Đọc sách chọn <strong>30–50 cuốn sách hot nhất</strong>, soạn 6–9 câu hỏi/cuốn (quy luật 80/20) <span class="ai-badge">⚡ Dùng AI rút ngắn 75% thời gian</span></label></li>
           <li class="task-item"><input type="checkbox" id="t3"><label for="t3">Code Scratch/TurboWarp: nhập mã <code>Lớp+STT</code>, chọn sách, rút ngẫu nhiên 3 câu bấm phím <code>A/B/C/D</code>, Cây Tri Thức số 5 cấp độ.</label></li>
           <li class="task-item"><input type="checkbox" id="t4"><label for="t4">Làm tính năng <strong>"Thẻ Cảm Nhận 30 giây"</strong> cho sách ngoài danh sách (ghi 1 chi tiết ấn tượng + đặt 1 câu đố cho bạn sau).</label></li>
         </ul>
+
+        <!-- Phân vai GV vs HS -->
+        <div class="ops-grid">
+          <div class="ops-box">
+            <h4>👩‍🏫 Giáo viên hướng dẫn (GVHD) làm gì?</h4>
+            <ul>
+              <li>Kết nối <strong>Cô Thủ thư</strong> để xin danh mục 30–50 đầu sách HS mượn nhiều nhất &amp; chốt số liệu khảo sát <em>Trước</em>.</li>
+              <li>Chốt <strong>khung kiến trúc file <code>.sb3</code></strong> (4 màn hình chuẩn, tên biến/danh sách) để HS không viết rối code.</li>
+              <li><strong>Duyệt mẫu 10% trước khi nhân bản:</strong> kiểm tra bộ câu hỏi của 3–5 cuốn sách đầu tiên (độ khó vừa tầm THCS, không sai kiến thức) rồi mới cho HS làm loạt 30–50 cuốn.</li>
+              <li>Nghiệm thu bản lõi cuối Tuần 2 trực tiếp trên máy tính thư viện.</li>
+            </ul>
+          </div>
+          <div class="ops-box">
+            <h4>👦👧 Học sinh (HS 1 &amp; HS 2) làm gì?</h4>
+            <ul>
+              <li><strong>HS 1 (Scratch &amp; Giao diện):</strong> Vẽ/chỉnh 5 trang phục Cây Tri Thức (Hạt mầm → Kết trái), lập trình luồng nhập mã <code>Lớp+STT</code> (4 chữ số), chọn sách, rút ngẫu nhiên 3 câu hỏi không trùng, bấm phím <code>A/B/C/D</code> và tính điểm lớp.</li>
+              <li><strong>HS 2 (Dữ liệu sách &amp; Kiểm thử):</strong> Lập danh sách 30–50 cuốn sách hot, dùng AI hỗ trợ soạn nháp câu hỏi rồi <strong>đọc lại sách thật để đối chiếu đáp án</strong>, lập bảng nhập vào <code>DS_CauHoi</code> và chạy test tìm lỗi nhập sai mã (chữ, rỗng, dư số).</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Gặp trực tiếp GV vs Tự luyện ở nhà -->
+        <div class="ops-grid">
+          <div class="ops-box meet">
+            <h4>🤝 Khi gặp trực tiếp GVHD (1 buổi/tuần · 60–90 phút)</h4>
+            <ul>
+              <li><strong>Tuần 1 (Chốt khung &amp; Giao việc):</strong> 15p thống nhất quy tắc mã <code>7215</code> → 30p GV làm mẫu 1 cuốn sách (3 câu hỏi + đổi cấp Cây) trên TurboWarp → 25p duyệt 3 cuốn câu hỏi mẫu HS mang tới → 10p chốt mục tiêu mang về nhà.</li>
+              <li><strong>Tuần 2 (Gỡ lỗi &amp; Nghiệm thu MVP):</strong> HS demo chạy trọn 1 lượt trên máy chiếu → GV giả lập 5 tình huống lỗi (gõ chữ vào mã HS, bấm sai phím, rớt câu hỏi trùng) để HS sửa ngay tại chỗ → chốt file <code>CayTriThuc_V1.sb3</code>.</li>
+            </ul>
+          </div>
+          <div class="ops-box home">
+            <h4>🏠 Khi Học sinh tự luyện ở nhà (20–30 phút/ngày)</h4>
+            <ul>
+              <li><strong>Thứ 2 – Thứ 3:</strong> HS 1 hoàn thiện màn hình Nhập mã + Chọn sách; HS 2 soạn câu hỏi cho 10–15 cuốn sách đầu (mỗi ngày 5 cuốn) &amp; gửi file qua nhóm để GV xem nhanh.</li>
+              <li><strong>Thứ 4 – Thứ 5:</strong> HS 1 code phần rút ngẫu nhiên 3 câu không trùng + chuyển 5 cấp độ Cây + <em>Thẻ Cảm Nhận 30s</em>; HS 2 soạn tiếp các cuốn còn lại &amp; kiểm tra chính tả.</li>
+              <li><strong>Thứ 6 – Chủ nhật:</strong> Hai bạn ghép dữ liệu vào 1 file <code>.sb3</code>, tự bấm đồng hồ đo thời gian 1 lượt chơi phải <strong>&lt; 60 giây</strong>, ghi lại lỗi chưa tự sửa được để mang lên buổi gặp GV.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Ghi chú dùng AI rút ngắn thời gian -->
+        <div class="ai-shortcut-box">
+          <div class="ai-shortcut-head">
+            <div>
+              <span class="ai-badge">⚡ DÙNG AI RÚT NGẮN THỜI GIAN (GĐ 1)</span>
+              <span class="manual-badge">🚫 HS BẮT BUỘC TỰ LÀM: Kiểm chứng đáp án theo sách thật &amp; tự kéo thả hiểu 100% code Scratch</span>
+            </div>
+            <button class="mini-copy-btn no-print" type="button" onclick="copyCode('prompt-gd1', this)">📋 Copy Prompt soạn câu hỏi</button>
+          </div>
+          <div><strong>AI hỗ trợ nhanh 2 việc:</strong> (1) Soạn nháp 6–9 câu hỏi đọc hiểu trắc nghiệm 4 đáp án cho từng cuốn sách (giảm từ 10 giờ xuống còn ~1,5 giờ); (2) Hỏi AI gỡ lỗi khi danh sách <code>DS_CauHoi</code> rút câu bị trùng hoặc sai điều kiện kiểm tra mã 4 số.</div>
+          <pre class="ai-prompt-pre" id="prompt-gd1">Tôi là học sinh THCS đang làm dự án Thư viện Thông minh. Hãy soạn 6 câu hỏi trắc nghiệm đọc hiểu (4 đáp án A, B, C, D — có 1 đáp án đúng) cho cuốn sách "[TÊN SÁCH - TÁC GIẢ]". Yêu cầu: câu hỏi ngắn gọn dưới 20 từ để đọc nhanh trong 15 giây, tập trung vào chi tiết đặc trưng chỉ học sinh đã đọc sách mới biết (chống đoán mò), xuất dạng bảng: Câu hỏi | A | B | C | D | Đáp án đúng.</pre>
+        </div>
+
         <div class="outcome-box">✅ Nghiệm thu GĐ 1: Chạy mượt trên máy tính thư viện; 1 lượt nhập mã + làm 3 câu hoàn tất dưới 60 giây.</div>
       </article>
 
@@ -810,10 +960,41 @@
         </div>
         <ul class="task-list">
           <li class="task-item"><input type="checkbox" id="t5"><label for="t5">Huấn luyện <strong>Teachable Machine</strong> nhận diện 10–15 bìa sách ở 3 mức ánh sáng + lớp <code>NenTrong</code>; đặt ngưỡng tin cậy <strong>&gt; 85% liên tục 1,5s</strong>.</label></li>
-          <li class="task-item"><input type="checkbox" id="t6"><label for="t6">Tạo 4 trang tính Google Sheets + Google Apps Script API nhận/trả JSON, gắn khóa chống mượn ảo <strong>24 giờ</strong>.</label></li>
-          <li class="task-item"><input type="checkbox" id="t7"><label for="t7">Xây dựng <strong>Web Quản lý Thư viện</strong> (có mật khẩu cho Cô Thủ thư): Sửa/Xóa nhầm STT, thêm sách/câu hỏi, duyệt Thẻ Cảm Nhận, xuất Excel đua top.</label></li>
+          <li class="task-item"><input type="checkbox" id="t6"><label for="t6">Tạo 4 trang tính Google Sheets + Google Apps Script API nhận/trả JSON, gắn khóa chống mượn ảo <strong>24 giờ</strong> <span class="ai-badge">⚡ AI sinh khung code</span></label></li>
+          <li class="task-item"><input type="checkbox" id="t7"><label for="t7">Xây dựng <strong>Web Quản lý Thư viện</strong> (có mật khẩu cho Cô Thủ thư): Sửa/Xóa nhầm STT, thêm sách/câu hỏi, duyệt Thẻ Cảm Nhận, xuất Excel đua top <span class="ai-badge">⚡ AI tạo giao diện</span></label></li>
           <li class="task-item"><input type="checkbox" id="t8"><label for="t8">Bổ sung nút dự phòng <strong>"Chọn sách thủ công"</strong> và hàng đợi <code>DS_HangDoiOffline</code> khi mất mạng.</label></li>
         </ul>
+
+        <div class="ops-grid">
+          <div class="ops-box">
+            <h4>👩‍🏫 GVHD &amp; 👦👧 Học sinh làm gì?</h4>
+            <ul>
+              <li><strong>GVHD:</strong> Tạo sẵn 1 file Google Sheets chung (phân quyền nhóm), hướng dẫn HS deploy Apps Script an toàn, kiểm thử tình huống tắt Wi-Fi xem nút <em>Chọn tay Offline</em> có chạy trơn không.</li>
+              <li><strong>HS 1 (AI &amp; TurboWarp):</strong> Chụp ảnh bìa sách thật (60–80 ảnh/cuốn ở 3 góc sáng), huấn luyện Teachable Machine, nhúng vào TurboWarp và cài ngưỡng <code>&gt;85% trong 1,5s</code>.</li>
+              <li><strong>HS 2 (Sheets &amp; Web Thủ thư):</strong> Dựng 4 trang tính, dán mã Apps Script (mục 8), kiểm tra Web Quản lý Cô Thủ thư sửa nhầm 1 dòng STT xem bảng xếp hạng có tự nhảy đúng không.</li>
+            </ul>
+          </div>
+          <div class="ops-box meet">
+            <h4>🤝 Gặp GV (60–90p) vs. 🏠 Tự luyện ở nhà</h4>
+            <ul>
+              <li><strong>Gặp trực tiếp GV:</strong> Kiểm tra độ chính xác AI ngay dưới ánh đèn phòng học (soi bóng lóa bìa nilon), test thật khóa chống mượn ảo 24h và nhờ Cô Thủ thư dùng thử Web Quản lý.</li>
+              <li><strong>Tự luyện ở nhà (25p/ngày):</strong> HS 1 test 30 lượt giơ sách ở các góc nghiêng khác nhau để bổ sung ảnh nếu cuốn nào hay nhận nhầm; HS 2 nhập thử 10 dữ liệu giả lập, test nút xuất Excel và ghi nhật ký lỗi.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ai-shortcut-box">
+          <div class="ai-shortcut-head">
+            <div>
+              <span class="ai-badge">⚡ DÙNG AI RÚT NGẮN THỜI GIAN (GĐ 2)</span>
+              <span class="manual-badge">🚫 HS TỰ LÀM: Tự chụp ảnh bìa sách thật &amp; tự test khóa 24h trên Sheets</span>
+            </div>
+            <button class="mini-copy-btn no-print" type="button" onclick="copyCode('prompt-gd2', this)">📋 Copy Prompt Web Thủ thư</button>
+          </div>
+          <div><strong>AI hỗ trợ:</strong> Sinh khung trang Web Quản lý cho Cô Thủ thư (HTML/CSS/JS 1 file gọn nhẹ) và giải thích từng dòng Google Apps Script khi gặp lỗi phân quyền API.</div>
+          <pre class="ai-prompt-pre" id="prompt-gd2">Hãy tạo 1 file HTML/CSS/JS thuần làm trang Web Quản lý Thư viện cho Cô Thủ thư kết nối với Google Apps Script URL [DÁN_URL]. Gồm 4 tab: Nhật ký &amp; Sửa nhầm STT, Thêm sách/câu hỏi, Duyệt Thẻ Cảm Nhận 30s, và Xuất bảng xếp hạng lớp ra CSV/Excel. Giao diện sáng rõ, có ô nhập mật khẩu quản trị đơn giản.</pre>
+        </div>
+
         <div class="outcome-box">✅ Nghiệm thu GĐ 2: Giơ sách trước Webcam nhận đúng &gt;85%; Cô Thủ thư sửa 1 dòng trên Web là bảng xếp hạng cập nhật ngay.</div>
       </article>
 
@@ -825,9 +1006,38 @@
         </div>
         <ul class="task-list">
           <li class="task-item"><input type="checkbox" id="t9"><label for="t9">Chế tạo mô hình <strong>Cây Tri Thức</strong> và <strong>giá đỡ đặt sách chữ L</strong> (cách Webcam 20–25cm, có mái che chống lóa) từ bìa carton/que gỗ tái chế.</label></li>
-          <li class="task-item"><input type="checkbox" id="t10"><label for="t10">Lắp mạch Arduino Nano V3 + thanh 8 LED WS2812B (giới hạn sáng ≤ 40%) + Buzzer 5V và nạp ~35 dòng code nhận lệnh Serial.</label></li>
+          <li class="task-item"><input type="checkbox" id="t10"><label for="t10">Lắp mạch <strong>Otto's Circuit (Arduino Nano 5V, tắt <code>Sw_motor</code>)</strong> + thanh 8 LED WS2812B (sáng ≤ 40%) + Buzzer 5V và nạp ~35 dòng code nhận lệnh Serial.</label></li>
           <li class="task-item"><input type="checkbox" id="t11"><label for="t11">Nối TurboWarp ↔ Arduino Nano qua cáp USB (Web Serial), chạy kiểm tra ổn định liên tục 60 phút không nóng mạch.</label></li>
         </ul>
+
+        <div class="ops-grid">
+          <div class="ops-box">
+            <h4>👩‍🏫 GVHD &amp; 👦👧 Học sinh làm gì?</h4>
+            <ul>
+              <li><strong>GVHD:</strong> Kiểm tra bắt buộc <strong>cổng an toàn 5V</strong> trước khi HS cắm USB (kiểm tra đã gạt tắt <code>Sw_motor</code> trên bo <code>Otto's Circuit</code>, đúng cực <code>5V/GND</code>, có điện trở <code>330Ω</code> ở chân <code>D6</code>).</li>
+              <li><strong>HS 1 (Kết nối Web Serial):</strong> Gắn khối gửi ký tự <code>"1"</code>/<code>"0"</code> từ TurboWarp xuống cổng COM mỗi khi trả lời xong 3 câu hỏi.</li>
+              <li><strong>HS 2 (Cơ khí tái chế &amp; Mạch 5V):</strong> Cắt ghép mô hình Cây Tri Thức + giá đỡ chữ L chống lóa, cố định dây bằng keo nến chống lỏng, nạp code Arduino Nano.</li>
+            </ul>
+          </div>
+          <div class="ops-box home">
+            <h4>🤝 Gặp GV (60–90p) vs. 🏠 Tự luyện ở nhà</h4>
+            <ul>
+              <li><strong>Gặp trực tiếp GV:</strong> GV duyệt sơ đồ nối dây thật rồi mới cho cấp nguồn USB 5V → nạp code Arduino → chạy thử nối TurboWarp phát sáng LED &amp; còi Buzzer.</li>
+              <li><strong>Tự luyện ở nhà (20–30p/ngày):</strong> HS 2 trang trí mô hình Cây Tri Thức gọn đẹp, đo chính xác khoảng cách giá đỡ 20–25cm không bị chói đèn; HS 1 kiểm tra chạy liên tục 30–60 phút xem có bị treo cổng COM hay không.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ai-shortcut-box">
+          <div class="ai-shortcut-head">
+            <div>
+              <span class="ai-badge">⚡ DÙNG AI RÚT NGẮN THỜI GIAN (GĐ 3)</span>
+              <span class="manual-badge">🚫 HS TỰ LÀM: Tự cắt dán mô hình tái chế &amp; kiểm tra nguồn 5V dưới mắt GV</span>
+            </div>
+          </div>
+          <div><strong>AI hỗ trợ:</strong> Dùng AI giải thích lỗi khi nạp code Arduino IDE (VD: thiếu thư viện <code>Adafruit_NeoPixel</code>, nhầm chọn chip <em>Old Bootloader</em> trên Arduino Nano) hoặc chỉnh hiệu ứng màu LED WS2812B mà vẫn giữ giới hạn độ sáng <code>&lt;= 40%</code>.</div>
+        </div>
+
         <div class="outcome-box">✅ Nghiệm thu GĐ 3: Trả lời đúng ≥ 2/3 câu → Cây Tri Thức vật lý sáng đèn đổi màu + còi chúc mừng ngay lập tức.</div>
       </article>
 
@@ -840,8 +1050,38 @@
         <ul class="task-list">
           <li class="task-item"><input type="checkbox" id="t12"><label for="t12">Chạy thí điểm thật 1–2 tuần tại thư viện trường với 2–4 lớp; đo thời gian check-in (giây), độ chính xác AI trên 50 lần thử.</label></li>
           <li class="task-item"><input type="checkbox" id="t13"><label for="t13">Chốt bảng <strong>số liệu Trước – Sau</strong> (lượt vào thư viện/tuần, tỉ lệ đúng ≥ 2/3 câu hỏi đọc hiểu, góp ý của Cô Thủ thư).</label></li>
-          <li class="task-item"><input type="checkbox" id="t14"><label for="t14">Hoàn thiện Nhật ký code (minh bạch phần HS tự làm vs thư viện mở) và tập trả lời 3 câu hỏi xoáy của Ban Giám khảo.</label></li>
+          <li class="task-item"><input type="checkbox" id="t14"><label for="t14">Hoàn thiện 02 bản thuyết minh 5 hoạt động &amp; Nhật ký code; tập trả lời 3 câu hỏi xoáy của Ban Giám khảo trong ≤ 5 phút <span class="ai-badge">⚡ AI luyện hỏi đáp BGK</span></label></li>
         </ul>
+
+        <div class="ops-grid">
+          <div class="ops-box">
+            <h4>👩‍🏫 GVHD &amp; 👦👧 Học sinh làm gì?</h4>
+            <ul>
+              <li><strong>GVHD:</strong> Phối hợp Cô Thủ thư mở 2–4 lớp thử nghiệm thật, rà soát 02 bản thuyết minh chuẩn thể thức KH 132 (in trắng đen, ghim góc), đóng vai <strong>Giám khảo khó tính</strong> hỏi xoáy 5 phút.</li>
+              <li><strong>HS 1 &amp; HS 2:</strong> Trực trạm hướng dẫn bạn bè trải nghiệm giờ ra chơi, ghi chép đủ 50 lượt test độ chính xác AI, chụp ảnh minh chứng thật, hoàn thiện thuyết minh &amp; phân vai nói luân phiên đúng 5 phút.</li>
+            </ul>
+          </div>
+          <div class="ops-box meet">
+            <h4>🤝 Gặp GV (60–90p) vs. 🏠 Tự luyện ở nhà</h4>
+            <ul>
+              <li><strong>Gặp trực tiếp GV:</strong> Tổng duyệt bấm giờ <strong>đúng 5 phút</strong> (3p trình bày + 2p demo trực tiếp giơ sách sáng cây) + phản biện 3 câu hỏi xoáy mục 9.</li>
+              <li><strong>Tự luyện ở nhà (20p/ngày):</strong> Tập nói to trước gương theo kịch bản 5 phút (không đọc giấy), luyện xử lý sự cố giả định trong 3 giây (tắt Wi-Fi chuyển sang nút Chọn tay Offline).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="ai-shortcut-box">
+          <div class="ai-shortcut-head">
+            <div>
+              <span class="ai-badge">⚡ DÙNG AI RÚT NGẮN THỜI GIAN (GĐ 4)</span>
+              <span class="manual-badge">🚫 HS TỰ LÀM: 100% số liệu Trước–Sau phải đo thật tại thư viện trường</span>
+            </div>
+            <button class="mini-copy-btn no-print" type="button" onclick="copyCode('prompt-gd4', this)">📋 Copy Prompt luyện hỏi đáp BGK</button>
+          </div>
+          <div><strong>AI hỗ trợ:</strong> Rà lỗi diễn đạt/chính tả bản thuyết minh 5 hoạt động thiết kế kỹ thuật, rút gọn kịch bản nói cho vừa khít 5 phút và đóng vai BGK đặt câu hỏi phản biện để HS tập trả lời tại nhà.</div>
+          <pre class="ai-prompt-pre" id="prompt-gd4">Hãy đóng vai Ban Giám khảo cuộc thi STEM THCS (khắt khe nhưng thân thiện). Nhóm em dự thi "Trạm Thư viện Thông minh Cây Tri Thức" (Scratch + AI Teachable Machine + Arduino Nano 5V + Google Sheets). Hãy hỏi em từng câu hỏi khó về: phần tự code, chống đọc ảo, giờ ra chơi đông người và an toàn điện 5V — sau mỗi câu em trả lời, hãy góp ý giúp em trả lời ngắn gọn dưới 30 giây.</pre>
+        </div>
+
         <div class="outcome-box">✅ Nghiệm thu GĐ 4: Đủ sản phẩm chạy thật + số liệu thực nghiệm + bản thuyết trình tự tin đúng tầm học sinh THCS.</div>
       </article>
     </section>
@@ -1181,7 +1421,7 @@ function doGet() {
       });
 
       // Stage filters
-      const chips = Array.from(document.querySelectorAll(".chip"));
+      const chips = Array.from(document.querySelectorAll("[data-filter]"));
       const stages = Array.from(document.querySelectorAll(".stage"));
       chips.forEach(chip => {
         chip.addEventListener("click", () => {
