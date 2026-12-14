@@ -420,6 +420,110 @@
       margin-top: 14px;
     }
 
+    /* STEM 4-pillar grid */
+    .stem-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stem-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .stem-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .stem-s { background: #dcfce7; color: #166534; }
+    .stem-t { background: #e0f2fe; color: #075985; }
+    .stem-e { background: #fef3c7; color: #92400e; }
+    .stem-m { background: #f3e8ff; color: #6b21a8; }
+    [data-theme="dark"] .stem-s { background: rgba(74,222,128,0.16); color: #4ade80; }
+    [data-theme="dark"] .stem-t { background: rgba(56,189,248,0.16); color: #38bdf8; }
+    [data-theme="dark"] .stem-e { background: rgba(251,191,36,0.16); color: #fbbf24; }
+    [data-theme="dark"] .stem-m { background: rgba(192,132,252,0.16); color: #c084fc; }
+    .stem-card ul { margin: 0; padding-left: 18px; font-size: 14px; }
+    .stem-card li { margin-bottom: 6px; }
+
+    /* EDP 5 steps */
+    .edp-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .edp-step {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      font-size: 13.5px;
+    }
+    .edp-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    [data-theme="dark"] .edp-num { color: #052e2b; }
+    .edp-step h4 { margin: 0 0 6px; font-size: 14px; color: var(--primary); }
+    .edp-step p { margin: 0; color: var(--text); }
+
+    /* Code Guide Tabs */
+    .code-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .code-panel { display: none; }
+    .code-panel.active { display: block; }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 0;
+      border: 1px solid #1e293b;
+    }
+
+    /* Roadmap & QA */
+    .qa-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    .qa-item strong { color: var(--primary); }
+
     code {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -433,7 +537,7 @@
       .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .arch-flow { grid-template-columns: 1fr; }
       .arch-arrow span { transform: rotate(90deg); display: inline-block; }
-      .grid-2, .roles { grid-template-columns: 1fr; }
+      .grid-2, .roles, .stem-grid, .edp-steps { grid-template-columns: 1fr; }
       .levels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -711,6 +815,255 @@
         </div>
       </div>
     </section>
+
+    <!-- 6. Thể hiện rõ 4 yếu tố STEM -->
+    <section class="card">
+      <h2 class="section-title"><span class="section-num">6</span> Ma trận 4 yếu tố S – T – E – M trong dự án (Chuẩn THCS)</h2>
+      <div class="stem-grid">
+        <div class="stem-card">
+          <div class="stem-badge stem-s">S — Science (Khoa học)</div>
+          <ul>
+            <li><strong>Quang học (KHTN 7, 9):</strong> Giải thích hiện tượng phản xạ gương/lóa đèn tuýp trên bìa sách bóng làm Webcam nhận nhầm → thiết kế góc nghiêng và mái che khuếch tán sáng.</li>
+            <li><strong>Điện học an toàn (KHTN 8, 9):</strong> Tính công suất <code>P = U × I</code> cho 8 LED WS2812B + Buzzer trên nguồn USB <code>5V – 500mA</code> (dùng điện trở 330Ω, giới hạn sáng ≤ 40% giữ dòng <code>&lt; 250mA</code>).</li>
+            <li><strong>Khoa học hành vi:</strong> Ứng dụng cơ chế củng cố tích cực (<em>Cây Tri Thức 5 chặng</em>) để hình thành thói quen đọc tự nguyện.</li>
+          </ul>
+        </div>
+        <div class="stem-card">
+          <div class="stem-badge stem-t">T — Technology (Công nghệ)</div>
+          <ul>
+            <li><strong>Lập trình Scratch 3 / TurboWarp (.sb3):</strong> Biến, Danh sách (<code>List</code>), rút ngẫu nhiên 3 câu không trùng, hàng đợi Offline và khóa chống mượn ảo 24 giờ.</li>
+            <li><strong>Trí tuệ nhân tạo (Teachable Machine):</strong> Huấn luyện phân loại bìa sách ở 3 mức sáng + lớp <code>NenTrong</code> + bộ lọc tin cậy <code>&gt; 85%</code> liên tục <code>1,5 giây</code>.</li>
+            <li><strong>Web &amp; IoT:</strong> Đồng bộ dữ liệu JSON (<code>TurboWarp ⇄ Google Sheets ⇄ Web Thủ thư</code>) và truyền thông <code>Web Serial</code> xuống Arduino Nano.</li>
+          </ul>
+        </div>
+        <div class="stem-card">
+          <div class="stem-badge stem-e">E — Engineering (Kỹ thuật)</div>
+          <ul>
+            <li><strong>Quy trình Thiết kế Kỹ thuật (EDP):</strong> Khảo sát → thiết kế → chế tạo mẫu → thử nghiệm đo tốc độ/lỗi → cải tiến (thêm nút Chọn tay Offline &amp; Web sửa sai).</li>
+            <li><strong>Cơ khí tái chế:</strong> Chế tạo giá đỡ chữ L cố định tiêu cự <code>20–25cm</code> trước Webcam và mô hình Cây Tri Thức từ bìa carton/que gỗ tái chế.</li>
+            <li><strong>Tích hợp mạch 5V:</strong> Tận dụng bo mạch sẵn có <code>Otto's Circuit</code> (Arduino Nano) với đầu cắm hộp chắc chắn, tắt nhánh động cơ thừa <code>Sw_motor = OFF</code>.</li>
+          </ul>
+        </div>
+        <div class="stem-card">
+          <div class="stem-badge stem-m">M — Mathematics (Toán học)</div>
+          <ul>
+            <li><strong>Xác suất chống đọc ảo (Toán 8, 9):</strong> Với 3 câu trắc nghiệm (4 đáp án/câu), xác suất đoán mò đúng cả 3 câu chỉ là <code>(1/4)³ = 1,56%</code> → chứng minh hiệu quả kiểm chứng đọc thật.</li>
+            <li><strong>Thống kê thực nghiệm:</strong> Tính % tăng trưởng lượt vào thư viện <em>Trước – Sau</em> và độ chính xác AI trên 50 lần thử thực tế.</li>
+            <li><strong>Mã hóa &amp; Tối ưu chi phí:</strong> Mã 4 số <code>Lớp + STT</code> quản lý 700 HS không trùng; chi phí bình quân <code>115.000đ / 700 HS ≈ 164đ/em/năm</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Quy trình Thiết kế Kỹ thuật EDP 5 bước -->
+    <section class="card">
+      <h2 class="section-title"><span class="section-num">7</span> Quy trình thực hiện chuẩn STEM (5 bước EDP)</h2>
+      <div class="edp-steps">
+        <div class="edp-step">
+          <div class="edp-num">1</div>
+          <h4>Xác định vấn đề</h4>
+          <p>HS ít vào thư viện, cấm dùng điện thoại ở trường, dễ xảy ra tình trạng mượn sách ảo lấy điểm.</p>
+        </div>
+        <div class="edp-step">
+          <div class="edp-num">2</div>
+          <h4>Đề xuất giải pháp</h4>
+          <p>Chọn mô hình Kiosk 1 máy + mã <code>Lớp+STT</code> + AI nhận bìa + 3 câu hỏi + Cây Tri Thức LED 5V.</p>
+        </div>
+        <div class="edp-step">
+          <div class="edp-num">3</div>
+          <h4>Chế tạo mẫu thử</h4>
+          <p>Code Scratch <code>.sb3</code>, huấn luyện Teachable Machine, tạo Google Sheets/Web Thủ thư, lắp mạch 5V.</p>
+        </div>
+        <div class="edp-step">
+          <div class="edp-num">4</div>
+          <h4>Thử nghiệm &amp; Đo đạc</h4>
+          <p>Chạy thật với 2–4 lớp trong 1–2 tuần; đo thời gian quét, độ chính xác AI (50 lần) và số liệu Trước–Sau.</p>
+        </div>
+        <div class="edp-step">
+          <div class="edp-num">5</div>
+          <h4>Cải tiến &amp; Hoàn thiện</h4>
+          <p>Chống lóa bằng mái che, bổ sung nút Offline 3s, hoàn thiện báo cáo minh bạch &amp; tập vấn đáp BGK.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Hướng dẫn Code chi tiết cho học sinh -->
+    <section class="card">
+      <h2 class="section-title"><span class="section-num">8</span> Hướng dẫn Code lõi cho Học sinh (3 thành phần)</h2>
+      <div class="code-tabs no-print">
+        <button class="chip active" data-code-tab="scratch" type="button">1. Luồng khối lệnh Scratch / TurboWarp</button>
+        <button class="chip" data-code-tab="arduino" type="button">2. Code Arduino Nano 5V (LED + Buzzer)</button>
+        <button class="chip" data-code-tab="gas" type="button">3. Google Apps Script (CSDL 0đ + Chống trùng 24h)</button>
+      </div>
+
+      <!-- Tab 1: Scratch -->
+      <div class="code-panel active" id="panel-scratch">
+        <div class="code-head">
+          <strong>Luồng khối lệnh lõi trong Scratch 3 / TurboWarp (.sb3)</strong>
+          <button class="btn no-print" type="button" onclick="copyCode('code-scratch', this)">📋 Sao chép</button>
+        </div>
+        <pre class="code-box" id="code-scratch">// BƯỚC 1: ĐĂNG NHẬP BẰNG MÃ LỚP + STT (VD: 7215 = Lớp 7/2, STT 15)
+Khi bấm vào lá cờ xanh:
+  Đặt [SoCauDung] = 0
+  Hỏi "Nhập mã 4 số (Lớp + STT, VD: 7215):" và đợi
+  Nếu (độ dài của [trả lời] = 4) thì:
+    Đặt [MaHocSinh] = [trả lời]
+    Đặt [TenLop] = kết hợp (ký tự 1 của [MaHocSinh]) "/" (ký tự 2 của [MaHocSinh])
+    Phát tin [Mo_Camera_AI]
+  Ngược lại:
+    Nói "Mã chưa đúng 4 số, bạn nhập lại nhé!" trong 2 giây
+
+// BƯỚC 2: NHẬN DIỆN BÌA SÁCH BẰNG AI (CHỐNG BÁO GIẢ > 85% TRONG 1.5s)
+Khi nhận tin [Mo_Camera_AI]:
+  Đặt [DemOnDinh] = 0
+  Lặp cho đến khi ([DemOnDinh] >= 15) hoặc ([CheDoThuCong] = 1):
+    Đặt [NhanAI] = (kết quả nhãn cao nhất từ Teachable Machine)
+    Đặt [DoTinCay] = (độ tin cậy của [NhanAI])
+    Nếu ([NhanAI] != "NenTrong") và ([DoTinCay] > 85) thì:
+      Thay đổi [DemOnDinh] một lượng 1   // mỗi 0.1s tăng 1 -> 15 lần = 1.5s
+    Ngược lại:
+      Đặt [DemOnDinh] = 0
+    Đợi 0.1 giây
+  Đặt [TenSachDangChon] = [NhanAI]
+  Phát tin [Hoi_3_Cau_Ngau_Nhien]
+
+// BƯỚC 3: RÚT 3 CÂU HỎI NGẪU NHIÊN & GỬI KẾT QUẢ
+Khi nhận tin [Hoi_3_Cau_Ngau_Nhien]:
+  Lặp lại 3 lần:
+    Chọn ngẫu nhiên 1 câu chưa hỏi của [TenSachDangChon] trong [DS_CauHoi]
+    Chờ HS bấm phím [a] / [b] / [c] / [d]
+    Nếu (phím bấm = đáp án đúng) thì thay đổi [SoCauDung] một lượng 1
+  Nếu ([SoCauDung] >= 2) thì:
+    Gửi ký tự "1" qua Web Serial xuống Arduino Nano   // Sáng đèn Cây Tri Thức + Buzzer
+    Đổi trang phục Cây Tri Thức theo [TongDiemLop]
+    Gửi JSON {MaHS, TenLop, TenSach, SoCauDung} lên Google Sheets (nếu mất mạng -> lưu DS_HangDoiOffline)
+  Ngược lại:
+    Gửi ký tự "0" qua Web Serial                      // Nháy đèn nhẹ khích lệ đọc kỹ hơn</pre>
+      </div>
+
+      <!-- Tab 2: Arduino -->
+      <div class="code-panel" id="panel-arduino">
+        <div class="code-head">
+          <strong>Code Arduino Nano V3 (Cắm sẵn trên bo Otto's Circuit — LED chân D6, Buzzer chân D7)</strong>
+          <button class="btn no-print" type="button" onclick="copyCode('code-arduino', this)">📋 Sao chép</button>
+        </div>
+        <pre class="code-box" id="code-arduino">#include &lt;Adafruit_NeoPixel.h&gt;
+
+#define PIN_LED     6     // Chân tín hiệu thanh 8 LED WS2812B (qua điện trở 330 Ohm)
+#define NUM_LEDS    8     // Tối đa 8 bóng để an toàn dòng cổng USB 5V
+#define PIN_BUZZER  7     // Còi Buzzer chủ động 5V
+
+Adafruit_NeoPixel strip(NUM_LEDS, PIN_LED, NEO_GRB + NEO_KHZ800);
+int ledLevel = 0;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(PIN_BUZZER, OUTPUT);
+  strip.begin();
+  strip.setBrightness(90); // Giới hạn ~35% độ sáng -> an toàn dòng USB 5V (< 200mA)
+  strip.show();
+}
+
+void beepWin() {
+  digitalWrite(PIN_BUZZER, HIGH); delay(150);
+  digitalWrite(PIN_BUZZER, LOW);  delay(80);
+  digitalWrite(PIN_BUZZER, HIGH); delay(250);
+  digitalWrite(PIN_BUZZER, LOW);
+}
+
+void showTreeLevel(int lv) {
+  strip.clear();
+  for (int i = 0; i &lt; lv &amp;&amp; i &lt; NUM_LEDS; i++) {
+    // Tầng thấp: Xanh lá -> Tầng cao: Vàng/Cam nở hoa
+    if (i &lt; 4) strip.setPixelColor(i, strip.Color(0, 200, 80));
+    else if (i &lt; 6) strip.setPixelColor(i, strip.Color(255, 190, 0));
+    else strip.setPixelColor(i, strip.Color(255, 70, 120));
+  }
+  strip.show();
+}
+
+void loop() {
+  if (Serial.available() &gt; 0) {
+    char cmd = Serial.read();
+    if (cmd == '1') {              // Học sinh trả lời đúng >= 2/3 câu
+      ledLevel = (ledLevel &lt; NUM_LEDS) ? ledLevel + 1 : NUM_LEDS;
+      showTreeLevel(ledLevel);
+      beepWin();
+    } else if (cmd == '0') {       // Chưa đạt -> nháy vàng nhẹ khích lệ
+      strip.fill(strip.Color(180, 120, 0)); strip.show(); delay(300);
+      showTreeLevel(ledLevel);
+    } else if (cmd == 'R') {       // Reset đèn về 0 (khi chuyển lớp/demo)
+      ledLevel = 0;
+      showTreeLevel(0);
+    }
+  }
+}</pre>
+      </div>
+
+      <!-- Tab 3: Google Apps Script -->
+      <div class="code-panel" id="panel-gas">
+        <div class="code-head">
+          <strong>Google Apps Script — Lưu điểm lên Google Sheets + Chống mượn ảo 24 giờ</strong>
+          <button class="btn no-print" type="button" onclick="copyCode('code-gas', this)">📋 Sao chép</button>
+        </div>
+        <pre class="code-box" id="code-gas">function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName("LichSuDoc");
+  const data = JSON.parse(e.postData.contents);
+  const now = new Date();
+
+  // Kiểm tra khóa chống mượn ảo 24 giờ (cùng MaHS + cùng TenSach)
+  const rows = sheet.getDataRange().getValues();
+  for (let i = rows.length - 1; i &gt;= 1; i--) {
+    const oldTime = new Date(rows[i][0]);
+    const diffHours = (now - oldTime) / (1000 * 60 * 60);
+    if (diffHours &lt; 24 &amp;&amp; String(rows[i][1]) === String(data.maHS) &amp;&amp; rows[i][3] === data.tenSach &amp;&amp; rows[i][6] === "HopLe") {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, msg: "Da tinh diem cuon nay trong 24h" }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+
+  const diem = (Number(data.soCauDung) &gt;= 2) ? 10 : 0;
+  sheet.appendRow([now, data.maHS, data.lop, data.tenSach, data.soCauDung, diem, "HopLe", ""]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, diemCong: diem }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const bxh = ss.getSheetByName("BangXepHangLop").getDataRange().getValues();
+  return ContentService.createTextOutput(JSON.stringify({ bangXepHang: bxh }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+      </div>
+    </section>
+
+    <!-- 9. Định hướng mở rộng & Luyện phản biện BGK -->
+    <section class="card">
+      <h2 class="section-title"><span class="section-num">9</span> Định hướng phát triển dài hạn &amp; 3 câu hỏi xoáy của Ban Giám khảo</h2>
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="mini-box">
+          <h4>🚀 Định hướng mở rộng theo giai đoạn</h4>
+          <ul>
+            <li><strong>Ngắn hạn (1 học kỳ):</strong> Vận hành ổn định tại thư viện trường, mở rộng từ 50 lên 150 cuốn sách hot nhờ chính học sinh đóng góp qua <em>Thẻ Cảm Nhận 30s</em>.</li>
+            <li><strong>Trung hạn (Năm học tới):</strong> Nhân rộng sang <strong>Tủ sách lớp học</strong> (dùng bản 0đ không cần mạch) và thêm AI gợi ý sách theo sở thích/tâm trạng.</li>
+            <li><strong>Dài hạn (Cấp Phường/Thành phố):</strong> Chia sẻ mã nguồn mở <code>.sb3</code> + mẫu Google Sheets miễn phí để mọi trường THCS tự triển khai trong 1 buổi với chi phí 0–115k.</li>
+          </ul>
+        </div>
+        <div class="mini-box">
+          <h4>🎯 Nguyên tắc thuyết trình ghi điểm tuyệt đối</h4>
+          <ul>
+            <li><strong>Trung thực khoa học:</strong> Nêu rõ phần HS tự viết (logic điểm, khóa 24h, câu hỏi, lắp mạch) vs công cụ mở kế thừa (TurboWarp, Teachable Machine).</li>
+            <li><strong>Nói bằng số liệu thật:</strong> Luôn trình bảng so sánh <em>Trước – Sau</em> 2 tuần thí điểm và tốc độ quét thực tế tính bằng giây.</li>
+            <li><strong>An toàn &amp; Nhân văn:</strong> Nhấn mạnh 100% nguồn 5V USB, không lưu tên/ảnh khuôn mặt trẻ em (chỉ dùng mã <code>Lớp+STT</code>).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item"><strong>❓ BGK hỏi 1:</strong> <em>"Phần nào các em tự code, phần nào lấy trên mạng? Giải thích cách chống gian lận điểm!"</em><br>👉 <strong>Trả lời:</strong> Chúng em dùng công cụ mở Teachable Machine/TurboWarp để đọc camera, còn toàn bộ quy trình nhập mã 4 số, thuật toán rút ngẫu nhiên 3 câu, khóa trùng 24 giờ trên Google Sheets, mạch LED 5V và Web sửa sai cho Cô Thủ thư đều do nhóm tự lập trình (kèm Nhật ký code từng tuần).</div>
+      <div class="qa-item"><strong>❓ BGK hỏi 2:</strong> <em>"Giờ ra chơi 15 phút có 30 bạn cùng vào 1 máy tính thư viện thì có bị kẹt hàng không?"</em><br>👉 <strong>Trả lời:</strong> Nhóm đã đo thực tế: nhập mã 4 số + giơ sách nhận AI chỉ mất <strong>5–8 giây</strong>; mỗi lượt 3 câu hỏi trắc nghiệm bấm phím <code>A/B/C/D</code> mất dưới 45 giây. Ngoài ra khi đông, HS có thể gửi <em>Thẻ Cảm Nhận</em> ở nhà hoặc máy phụ.</div>
+      <div class="qa-item"><strong>❓ BGK hỏi 3:</strong> <em>"Làm sao chứng minh học sinh đọc thật chứ không chỉ cày điểm cho lớp?"</em><br>👉 <strong>Trả lời:</strong> Xác suất đoán mò đúng cả 3 câu chỉ là <code>1,56%</code>, kết hợp khóa 24h/cuốn và đối chứng bằng <strong>bảng số liệu Trước – Sau thí điểm</strong> (tỉ lệ HS đạt ≥ 2/3 câu và tỉ lệ quay lại mượn cuốn thứ 2).</div>
+    </section>
   </div>
 
   <script>
@@ -791,6 +1144,27 @@
           });
         });
       });
+
+      // Code tabs
+      const codeTabs = Array.from(document.querySelectorAll("[data-code-tab]"));
+      const codePanels = Array.from(document.querySelectorAll(".code-panel"));
+      codeTabs.forEach(tab => {
+        tab.addEventListener("click", () => {
+          codeTabs.forEach(t => t.classList.remove("active"));
+          tab.classList.add("active");
+          const target = "panel-" + tab.getAttribute("data-code-tab");
+          codePanels.forEach(p => p.classList.toggle("active", p.id === target));
+        });
+      });
+
+      window.copyCode = function (elId, btn) {
+        const text = document.getElementById(elId).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+          const old = btn.textContent;
+          btn.textContent = "✅ Đã sao chép!";
+          setTimeout(() => { btn.textContent = old; }, 1600);
+        });
+      };
 
       loadProgress();
     })();
