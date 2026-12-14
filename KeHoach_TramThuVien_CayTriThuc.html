@@ -621,6 +621,193 @@
       .ops-grid { grid-template-columns: 1fr; }
     }
 
+    /* Floating AI Q&A Assistant Widget */
+    .qa-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.35);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+    }
+    .qa-fab:hover { transform: translateY(-2px); }
+    .qa-drawer {
+      position: fixed;
+      right: 20px;
+      bottom: 76px;
+      width: 380px;
+      max-width: calc(100vw - 24px);
+      height: 540px;
+      max-height: calc(100vh - 100px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+      z-index: 1000;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .qa-drawer.open { display: flex; }
+    .qa-head {
+      background: linear-gradient(135deg, #0f766e, #0284c7);
+      color: #ffffff;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .qa-head-title { font-weight: 800; font-size: 14.5px; }
+    .qa-head-sub { font-size: 11.5px; opacity: 0.92; }
+    .qa-head-actions { display: flex; gap: 6px; }
+    .qa-icon-btn {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .qa-config {
+      display: none;
+      padding: 10px 12px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+    }
+    .qa-config.open { display: block; }
+    .qa-config input {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      margin: 6px 0;
+    }
+    .qa-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--surface);
+    }
+    .qa-msg {
+      max-width: 88%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .qa-msg.bot {
+      align-self: flex-start;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .qa-msg.user {
+      align-self: flex-end;
+      background: #0f766e;
+      color: #ffffff;
+    }
+    .qa-suggests {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+    .qa-chip {
+      background: var(--surface);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qa-input-bar {
+      display: flex;
+      gap: 6px;
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .qa-input-bar input[type="text"] {
+      flex: 1;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 13.5px;
+      min-width: 0;
+    }
+    .qa-send-btn {
+      background: #0f766e;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .qa-student-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 6px 12px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .qa-student-bar input {
+      flex: 1;
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+    }
+    .qa-escalate-btn {
+      margin-top: 7px;
+      background: #7c3aed;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-block;
+    }
+    @media print {
+      .qa-fab, .qa-drawer { display: none !important; }
+    }
+
     code {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -1292,16 +1479,28 @@ void loop() {
       <!-- Tab 3: Google Apps Script -->
       <div class="code-panel" id="panel-gas">
         <div class="code-head">
-          <strong>Google Apps Script — Lưu điểm lên Google Sheets + Chống mượn ảo 24 giờ</strong>
+          <strong>Google Apps Script — Lưu điểm + Khóa 24h + Tự ghi câu hỏi HS lên sheet <code>HoiDap_HocSinh</code></strong>
           <button class="btn no-print" type="button" onclick="copyCode('code-gas', this)">📋 Sao chép</button>
         </div>
         <pre class="code-box" id="code-gas">function doPost(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const sheet = ss.getSheetByName("LichSuDoc");
   const data = JSON.parse(e.postData.contents);
   const now = new Date();
 
-  // Kiểm tra khóa chống mượn ảo 24 giờ (cùng MaHS + cùng TenSach)
+  // 1) NHÁNH TRỢ LÝ AI: Tự động ghi câu hỏi mới của học sinh lên sheet "HoiDap_HocSinh" để GV hỗ trợ
+  if (data.action === "log_question") {
+    let qaSheet = ss.getSheetByName("HoiDap_HocSinh");
+    if (!qaSheet) {
+      qaSheet = ss.insertSheet("HoiDap_HocSinh");
+      qaSheet.appendRow(["ThoiGian", "HocSinh", "CauHoi", "TrangThai", "CauTraLoiGV"]);
+    }
+    qaSheet.appendRow([now, data.hocSinh || "Hoc sinh", data.cauHoi || "", "Cho GV tra loi", ""]);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, saved: "HoiDap_HocSinh" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // 2) NHÁNH THƯ VIỆN: Lưu điểm đọc sách & khóa chống mượn ảo 24 giờ
+  const sheet = ss.getSheetByName("LichSuDoc");
   const rows = sheet.getDataRange().getValues();
   for (let i = rows.length - 1; i &gt;= 1; i--) {
     const oldTime = new Date(rows[i][0]);
@@ -1318,8 +1517,18 @@ void loop() {
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function doGet() {
+function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  // Trả về danh sách câu hỏi GV đã trả lời trong sheet HoiDap_HocSinh
+  if (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action === "get_qa") {
+    const qaSheet = ss.getSheetByName("HoiDap_HocSinh");
+    const rows = qaSheet ? qaSheet.getDataRange().getValues().slice(1) : [];
+    const answered = rows
+      .filter(r =&gt; String(r[4] || "").trim().length &gt; 0)
+      .map(r =&gt; ({ q: String(r[2] || ""), a: String(r[4] || "") }));
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, qa: answered }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
   const bxh = ss.getSheetByName("BangXepHangLop").getDataRange().getValues();
   return ContentService.createTextOutput(JSON.stringify({ bangXepHang: bxh }))
     .setMimeType(ContentService.MimeType.JSON);
@@ -1354,6 +1563,56 @@ function doGet() {
       <div class="qa-item"><strong>❓ BGK hỏi 3:</strong> <em>"Làm sao chứng minh học sinh đọc thật chứ không chỉ cày điểm cho lớp?"</em><br>👉 <strong>Trả lời:</strong> Xác suất đoán mò đúng cả 3 câu chỉ là <code>1,56%</code>, kết hợp khóa 24h/cuốn và đối chứng bằng <strong>bảng số liệu Trước – Sau thí điểm</strong> (tỉ lệ HS đạt ≥ 2/3 câu và tỉ lệ quay lại mượn cuốn thứ 2).</div>
     </section>
   </div>
+
+  <!-- Floating AI Q&A Widget -->
+  <button class="qa-fab no-print" id="qaFab" type="button" aria-label="Mở Trợ lý Hỏi đáp dự án">
+    🤖 Hỏi Trợ lý Dự án
+  </button>
+  <aside class="qa-drawer no-print" id="qaDrawer" aria-label="Trợ lý AI Hỏi đáp Cây Tri Thức">
+    <div class="qa-head">
+      <div>
+        <div class="qa-head-title">🤖 Trợ lý Hỏi – Đáp Cây Tri Thức</div>
+        <div class="qa-head-sub">Giải đáp ngay • Câu mới tự gửi lên Google Sheet cho Cô</div>
+      </div>
+      <div class="qa-head-actions">
+        <button class="qa-icon-btn" id="qaSettingsBtn" type="button" title="Cài đặt Google Sheet (GV)">⚙️</button>
+        <button class="qa-icon-btn" id="qaClose" type="button" title="Đóng">✕</button>
+      </div>
+    </div>
+
+    <div class="qa-config" id="qaConfig">
+      <strong>⚙️ Cài đặt Google Sheet nhận câu hỏi HS (Dành cho GV):</strong>
+      <input id="qaSheetInput" type="url" placeholder="Dán URL Web App Google Apps Script (https://script.google.com/macros/s/.../exec)" />
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="mini-copy-btn" id="qaSaveSheet" type="button">💾 Lưu URL</button>
+        <button class="mini-copy-btn" id="qaShareLink" type="button" style="background:#0284c7;">🔗 Copy link gửi HS</button>
+      </div>
+      <div id="qaConfigStatus" style="margin-top:5px; font-weight:700; color:var(--primary);"></div>
+    </div>
+
+    <div class="qa-student-bar">
+      <span>👤 Tên/Lớp HS:</span>
+      <input id="qaStudentInput" type="text" placeholder="VD: Minh Anh 7/2" />
+    </div>
+
+    <div class="qa-messages" id="qaMessages">
+      <div class="qa-msg bot">Chào em! 👋 Em có thắc mắc hay ý tưởng mới nào về dự án <strong>Cây Tri Thức</strong> cứ hỏi nhé!
+• Câu có sẵn trong sổ tay → Trợ lý trả lời ngay.
+• Câu mới chưa có lời giải → Trợ lý ghi nhận suy nghĩ sau và <strong>gửi ngay lên Google Sheet cho Cô Thương hỗ trợ</strong>!</div>
+    </div>
+
+    <div class="qa-suggests">
+      <button class="qa-chip" type="button" data-q="Mấy đèn LED có ý nghĩa gì?">💡 Đèn LED làm gì?</button>
+      <button class="qa-chip" type="button" data-q="Nhiều học sinh cùng đọc thì sao?">👥 Nhiều HS đọc?</button>
+      <button class="qa-chip" type="button" data-q="Bước nào được dùng AI rút ngắn thời gian?">⚡ Bước dùng AI?</button>
+      <button class="qa-chip" type="button" data-q="Bo Otto's Circuit nối dây 5V sao cho an toàn?">🔌 Nối mạch 5V?</button>
+    </div>
+
+    <div class="qa-input-bar">
+      <input id="qaInput" type="text" placeholder="Nhập câu hỏi hoặc suy nghĩ của em..." />
+      <button class="qa-send-btn" id="qaSend" type="button">Gửi</button>
+    </div>
+  </aside>
 
   <script>
     (function () {
@@ -1456,6 +1715,270 @@ function doGet() {
       };
 
       loadProgress();
+
+      // =====================================================================
+      // TRỢ LÝ AI HỎI – ĐÁP DỰ ÁN CÂY TRI THỨC + TỰ GỬI GOOGLE SHEET CHO GV
+      // =====================================================================
+      const SHEET_URL_KEY = "cay_tri_thuc_gas_url_v1";
+      const PENDING_Q_KEY = "cay_tri_thuc_pending_q_v1";
+      const DEFAULT_SHEET_URL = ""; // Cô có thể dán cứng URL Web App Apps Script vào đây hoặc dán ở nút ⚙️
+
+      // Đọc tham số ?sheetUrl=... nếu GV gửi link đã cấu hình sẵn cho HS
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("sheetUrl")) {
+        localStorage.setItem(SHEET_URL_KEY, params.get("sheetUrl").trim());
+      }
+
+      function getSheetUrl() {
+        return (localStorage.getItem(SHEET_URL_KEY) || DEFAULT_SHEET_URL || "").trim();
+      }
+
+      function normText(s) {
+        return String(s || "")
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/[^a-z0-9\s]/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+
+      const KB_ITEMS = [
+        {
+          keys: ["den led", "led", "ws2812b", "8 bong", "phat sang", "y nghia den", "4 tang"],
+          ans: "💡 8 bóng LED WS2812B trên Cây Tri Thức có 3 ý nghĩa rõ ràng:\n1. Chúc mừng tức thì: Trả lời đúng ≥ 2/3 câu → đèn chạy sóng từ gốc lên ngọn + còi reo 1,5 giây.\n2. Cột đo phong trào đọc cả tuần (4 tầng × 2 bóng): Tầng 1 (1–25 lượt) → Tầng 2 (26–50) → Tầng 3 (51–80) → Tầng 4 (>80 lượt Kết trái).\n3. Ghi điểm STEM: Chứng minh Scratch điều khiển phần cứng 5V qua 1 chân D6 (giới hạn sáng ≤ 40% bảo vệ cổng USB)."
+        },
+        {
+          keys: ["nhieu hoc sinh", "cung doc", "dong nguoi", "ket hang", "xep hang", "ra choi", "trung sach"],
+          ans: "👥 Nhiều bạn cùng đọc hoàn toàn không bị kẹt hàng:\n1. HS đọc sách giấy tại bàn/ở nhà, chỉ ghé trạm 30–45 giây để check-in (1 máy phục vụ 15–20 bạn/giờ ra chơi; nếu đông mở 2 máy nối chung 1 Google Sheets).\n2. Nhiều bạn đọc cùng 1 cuốn vẫn chấm riêng theo mã 4 số Lớp+STT và mỗi lượt máy rút ngẫu nhiên 3/6–9 câu nên không nhìn trộm đáp án được."
+        },
+        {
+          keys: ["rfid", "the tu", "700 the", "ma 4 so", "lop stt", "7215", "dien thoai"],
+          ans: "🪪 Dự án KHÔNG cần điện thoại HS và KHÔNG in 700 thẻ RFID (tiết kiệm > 3,5 triệu):\nHS chỉ cần gõ mã 4 số gồm Lớp + STT trong sổ điểm (VD: lớp 7/2 số 15 → gõ 7215) ngay trên bàn phím máy tính sẵn có ở thư viện, vừa nhanh (3 giây) vừa không lộ họ tên/ảnh trẻ em."
+        },
+        {
+          keys: ["mat mang", "mat wifi", "offline", "choi den", "anh sang", "ai khong nhan", "chon tay"],
+          ans: "🛡️ Đã có 2 lớp dự phòng an toàn tuyệt đối:\n1. Luôn có nút 'Chọn sách thủ công' ngay góc màn hình (chuyển trong 3 giây nếu mất mạng hoặc phòng thi quá tối/chói đèn).\n2. Có danh sách DS_HangDoiOffline lưu tạm điểm trên máy khi rớt Wi-Fi, có mạng lại tự đồng bộ lên Google Sheets."
+        },
+        {
+          keys: ["otto", "arduino", "mach 5v", "sw_motor", "an toan", "noi day", "buzzer", "d6", "d7"],
+          ans: "🔌 Quy tắc an toàn mạch 5V với bo Otto's Circuit (Arduino Nano 5V):\n- BẮT BUỘC gạt TẮT công tắc Sw_motor (vì không dùng động cơ).\n- Thanh 8 LED WS2812B: VCC→5V, GND→GND, DIN→D6 (qua điện trở 330Ω), giới hạn độ sáng ≤ 40%.\n- Buzzer chủ động 5V: (+)→D7, (-)→GND.\n- Chỉ cấp nguồn bằng cáp USB 5V từ máy tính (TUYỆT ĐỐI KHÔNG dùng điện 220V)."
+        },
+        {
+          keys: ["gian lan", "cay diem", "doc ao", "muon ao", "24h", "24 gio", "doan mo"],
+          ans: "🔒 Cơ chế chống đọc ảo & cày điểm gồm 3 lớp:\n1. Mỗi lượt rút ngẫu nhiên 3 câu hỏi đọc hiểu 4 đáp án (xác suất đoán mò đúng cả 3 câu chỉ 1,56%).\n2. Google Apps Script khóa trùng 24 giờ cho cùng 1 cặp (MaHS + TenSach).\n3. Cô Thủ thư có Web Quản lý xem nhật ký và xóa/sửa ngay dòng bất thường."
+        },
+        {
+          keys: ["thu thu", "web quan ly", "sua nham", "xuat excel", "the cam nhan", "sach ngoai"],
+          ans: "👩‍🏫 Với sách ngoài danh sách 30–50 cuốn hot, HS dùng tính năng 'Thẻ Cảm Nhận 30 giây' (ghi 1 chi tiết ấn tượng + đặt 1 câu đố cho bạn sau). Cô Thủ thư mở Web Quản lý (có mật khẩu) để bấm 1 nút Duyệt cộng điểm, sửa nhầm STT, thêm sách mới và xuất bảng Excel thi đua theo lớp."
+        },
+        {
+          keys: ["giai doan 1", "tuan 1", "tuan 2", "phan cong", "hs 1", "hs 2", "giao vien lam gi", "tu hoc"],
+          ans: "📅 Tóm tắt Giai đoạn 1 (Tuần 1–2 — MVP Scratch thuần):\n- GVHD: Kết nối Cô Thủ thư lấy 30–50 sách hot & số liệu Trước, duyệt mẫu 3–5 cuốn câu hỏi đầu tiên, nghiệm thu cuối Tuần 2.\n- HS 1: Code giao diện .sb3, nhập mã 4 số, rút 3 câu ngẫu nhiên, 5 cấp độ Cây.\n- HS 2: Dùng AI soạn nháp câu hỏi rồi đối chiếu lại sách thật, nhập dữ liệu & test lỗi.\n(Xem chi tiết lịch gặp GV vs. tự luyện ở nhà ngay tại Mục 4 trên trang này nhé!)"
+        },
+        {
+          keys: ["dung ai", "rut ngan", "prompt", "tu lam", "ai ho tro"],
+          ans: "⚡ Các bước được dùng AI để rút ngắn thời gian:\n- GĐ 1: Dùng AI soạn nháp 6 câu hỏi/cuốn (rồi HS tự đối chiếu sách thật).\n- GĐ 2: Dùng AI sinh khung HTML Web Thủ thư & gỡ lỗi Apps Script.\n- GĐ 3: Dùng AI giải thích lỗi nạp Arduino IDE.\n- GĐ 4: Dùng AI đóng vai BGK luyện phản biện 5 phút.\n🚫 Bắt buộc HS tự làm: Chụp ảnh bìa sách thật, hiểu 100% code Scratch, lắp mạch 5V dưới mắt GV và đo số liệu Trước–Sau thật tại thư viện!"
+        },
+        {
+          keys: ["chi phi", "bao nhieu tien", "115", "re", "tai che", "bia carton"],
+          ans: "💰 Tổng chi phí dự án chỉ ~115.000đ (< 200đ/học sinh cho trường 700 em; nếu tận dụng sẵn bo Otto's Circuit chỉ tốn thêm ~55.000đ cho 8 LED + Buzzer + bìa màu). Toàn bộ Scratch, Teachable Machine, Google Sheets và Web đều 0 đồng; mô hình Cây & giá đỡ làm từ bìa carton tái chế."
+        },
+        {
+          keys: ["sang kien", "skkn", "mo rong", "cuoc thi", "kh 132", "d2"],
+          ans: "🏆 Dự án đáp ứng tốt cả Cuộc thi STEM (KH 132/KH-THCSLHP — đăng ký 02 HS tác giả chính), Tin học trẻ Bảng D2 và rất mạnh để phát triển thành Sáng kiến kinh nghiệm (SKKN) chung giữa GV Tin học và Cô Thủ thư nhờ có sản phẩm chạy thật + số liệu Trước–Sau định lượng tại thư viện."
+        }
+      ];
+
+      let remoteQA = [];
+
+      async function loadRemoteQA() {
+        const url = getSheetUrl();
+        if (!url) return;
+        try {
+          const res = await fetch(url + (url.includes("?") ? "&" : "?") + "action=get_qa");
+          const json = await res.json();
+          if (json && json.ok && Array.isArray(json.qa)) {
+            remoteQA = json.qa;
+          }
+        } catch (e) {}
+      }
+
+      function findBestAnswer(question) {
+        const qNorm = normText(question);
+        if (!qNorm) return null;
+
+        // 1) Kiểm tra trước trong các câu Cô Thương đã trả lời trên Google Sheet
+        for (const item of remoteQA) {
+          const rq = normText(item.q);
+          if (rq && (qNorm.includes(rq) || rq.includes(qNorm))) {
+            return { text: "👩‍🏫 (Trả lời từ Cô Thương trên Google Sheet):\n" + item.a, matched: true };
+          }
+        }
+
+        // 2) Chấm điểm khớp trong Kho tri thức dự án
+        let best = null;
+        let bestScore = 0;
+        for (const item of KB_ITEMS) {
+          let score = 0;
+          for (const k of item.keys) {
+            if (qNorm.includes(k)) score += (k.includes(" ") ? 3 : 1.5);
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            best = item;
+          }
+        }
+        if (best && bestScore >= 1.5) {
+          return { text: best.ans, matched: true };
+        }
+        return null;
+      }
+
+      async function logQuestionToSheet(studentName, question) {
+        const url = getSheetUrl();
+        const payload = {
+          action: "log_question",
+          hocSinh: studentName || "Học sinh (chưa ghi tên)",
+          cauHoi: question,
+          time: new Date().toLocaleString("vi-VN")
+        };
+
+        // Lưu dự phòng cục bộ trước
+        try {
+          const list = JSON.parse(localStorage.getItem(PENDING_Q_KEY) || "[]");
+          list.push(payload);
+          localStorage.setItem(PENDING_Q_KEY, JSON.stringify(list.slice(-30)));
+        } catch (e) {}
+
+        if (!url) {
+          return { sent: false, reason: "no_url" };
+        }
+        try {
+          await fetch(url, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          });
+          return { sent: true };
+        } catch (e) {
+          return { sent: false, reason: "network" };
+        }
+      }
+
+      // Gắn sự kiện UI Widget
+      const qaFab = document.getElementById("qaFab");
+      const qaDrawer = document.getElementById("qaDrawer");
+      const qaClose = document.getElementById("qaClose");
+      const qaSettingsBtn = document.getElementById("qaSettingsBtn");
+      const qaConfig = document.getElementById("qaConfig");
+      const qaSheetInput = document.getElementById("qaSheetInput");
+      const qaSaveSheet = document.getElementById("qaSaveSheet");
+      const qaShareLink = document.getElementById("qaShareLink");
+      const qaConfigStatus = document.getElementById("qaConfigStatus");
+      const qaMessages = document.getElementById("qaMessages");
+      const qaInput = document.getElementById("qaInput");
+      const qaStudentInput = document.getElementById("qaStudentInput");
+      const qaSend = document.getElementById("qaSend");
+
+      function appendMsg(role, text, extraHtml) {
+        const div = document.createElement("div");
+        div.className = "qa-msg " + role;
+        div.textContent = text;
+        if (extraHtml) {
+          const wrap = document.createElement("div");
+          wrap.innerHTML = extraHtml;
+          div.appendChild(wrap);
+        }
+        qaMessages.appendChild(div);
+        qaMessages.scrollTop = qaMessages.scrollHeight;
+        return div;
+      }
+
+      async function handleAsk(rawQuestion) {
+        const q = String(rawQuestion || "").trim();
+        if (!q) return;
+        const student = (qaStudentInput.value || "").trim() || "Học sinh";
+        appendMsg("user", q);
+        qaInput.value = "";
+
+        const found = findBestAnswer(q);
+        if (found) {
+          const btnId = "esc-" + Date.now();
+          appendMsg(
+            "bot",
+            found.text,
+            `<button class="qa-escalate-btn" id="${btnId}" type="button">📩 Chưa đúng ý? Gửi thẳng câu này lên Sheet cho Cô</button>`
+          );
+          const escBtn = document.getElementById(btnId);
+          if (escBtn) {
+            escBtn.addEventListener("click", async () => {
+              escBtn.disabled = true;
+              escBtn.textContent = "⏳ Đang gửi lên Google Sheet...";
+              const r = await logQuestionToSheet(student, q);
+              escBtn.textContent = r.sent
+                ? "✅ Đã gửi lên sheet HoiDap_HocSinh cho Cô!"
+                : "💾 Đã lưu tạm (Cô cần gắn link Apps Script ở nút ⚙️)";
+            });
+          }
+        } else {
+          const msgEl = appendMsg(
+            "bot",
+            "🤔 Câu hỏi này rất hay nhưng hiện chưa có sẵn câu trả lời chuẩn trong sổ tay dự án! Trợ lý & Cô Thương cần suy nghĩ kỹ hơn để trả lời chính xác cho em.\n\n⏳ Đang tự động gửi ngay câu hỏi này lên Google Sheet để Cô hỗ trợ..."
+          );
+          const r = await logQuestionToSheet(student, q);
+          if (r.sent) {
+            msgEl.textContent =
+              "🤔 Câu hỏi này rất hay nhưng hiện chưa có sẵn trong sổ tay dự án — Cô và Trợ lý sẽ suy nghĩ và trả lời em sau nhé!\n\n✅ Đã cập nhật NGAY LẬP TỨC câu hỏi của em vào Google Sheet (sheet HoiDap_HocSinh) để Cô Thương xem và hỗ trợ rồi đó!";
+          } else if (r.reason === "no_url") {
+            msgEl.textContent =
+              "🤔 Câu hỏi này chưa có sẵn trong sổ tay dự án — cần suy nghĩ và trả lời sau!\n\n💾 Đã lưu tạm câu hỏi trên máy. (Nhắc GV: bấm nút ⚙️ phía trên để dán URL Google Apps Script 1 lần, từ đó mọi câu hỏi mới sẽ tự động bay thẳng vào Google Sheet của Cô!)";
+          } else {
+            msgEl.textContent =
+              "🤔 Câu hỏi này chưa có sẵn trong sổ tay dự án — cần suy nghĩ và trả lời sau!\n\n💾 Hiện máy đang mất mạng nên đã lưu tạm, em gửi lại khi có Wi-Fi nhé!";
+          }
+        }
+      }
+
+      qaFab.addEventListener("click", () => {
+        qaDrawer.classList.toggle("open");
+        if (qaDrawer.classList.contains("open")) qaInput.focus();
+      });
+      qaClose.addEventListener("click", () => qaDrawer.classList.remove("open"));
+      qaSettingsBtn.addEventListener("click", () => {
+        qaConfig.classList.toggle("open");
+        qaSheetInput.value = getSheetUrl();
+      });
+      qaSaveSheet.addEventListener("click", () => {
+        const val = qaSheetInput.value.trim();
+        localStorage.setItem(SHEET_URL_KEY, val);
+        qaConfigStatus.textContent = val ? "✅ Đã lưu URL Google Sheet thành công!" : "ℹ️ Đã xóa URL.";
+        loadRemoteQA();
+      });
+      qaShareLink.addEventListener("click", () => {
+        const val = qaSheetInput.value.trim() || getSheetUrl();
+        if (!val) {
+          qaConfigStatus.textContent = "⚠️ Cô dán URL Google Apps Script trước rồi bấm tạo link nhé!";
+          return;
+        }
+        const base = window.location.origin + window.location.pathname;
+        const full = base + "?sheetUrl=" + encodeURIComponent(val);
+        navigator.clipboard.writeText(full).then(() => {
+          qaConfigStatus.textContent = "✅ Đã copy Link chia sẻ cho HS (tự gắn sẵn Google Sheet của Cô)!";
+        });
+      });
+
+      qaSend.addEventListener("click", () => handleAsk(qaInput.value));
+      qaInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleAsk(qaInput.value);
+      });
+      document.querySelectorAll(".qa-chip").forEach(btn => {
+        btn.addEventListener("click", () => handleAsk(btn.getAttribute("data-q")));
+      });
+
+      loadRemoteQA();
     })();
   </script>
 </body>
